@@ -22,6 +22,9 @@ $link = 'produto.php?id=' . $produto['id'];
       <div class="preco"><?= brl($pix) ?></div>
       <div class="small">à vista no Pix · <span class="texto-economia">economize <?= brl($produto['preco'] - $pix) ?></span></div>
       <div class="small text-secondary mb-2">ou <?= brl($produto['preco']) ?> em 12x de <?= brl($produto['preco'] / 12) ?></div>
+      <?php if ($produto['em_oferta'] && $produto['estoque'] <= 20) { ?>
+        <div class="small texto-laranja fw-semibold mb-2">Restam só <?= $produto['estoque'] ?> unidades</div>
+      <?php } ?>
       <div class="mb-3">
         <?php if ($pix >= 1000) { ?>
           <span class="badge selo-frete">Frete grátis</span>

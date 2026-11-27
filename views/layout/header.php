@@ -27,7 +27,7 @@
       </a>
       <form action="catalogo.php" method="get" class="busca d-flex flex-grow-1 order-last order-lg-0" role="search">
         <label for="busca" class="visually-hidden">Buscar produtos</label>
-        <input type="search" id="busca" name="busca" class="form-control" placeholder="Busque por placa de vídeo, processador, SSD...">
+        <input type="search" id="busca" name="busca" class="form-control" placeholder="Busque por placa de vídeo, processador, SSD..." value="<?= escapar($_GET['busca'] ?? '') ?>">
         <button class="btn btn-laranja" type="submit" aria-label="Buscar"><i class="bi bi-search"></i></button>
       </form>
       <div class="d-flex align-items-center gap-3 ms-auto small">

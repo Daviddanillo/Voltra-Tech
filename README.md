@@ -19,10 +19,11 @@ Projeto final de Desenvolvimento Web – CEUB – Grupo 3: Ádan Couto, David Da
 
 Para testar como cliente, crie uma conta na página **Entrar ou cadastre-se**.
 
-## Arquitetura: MVC com funções
-Cada pedido segue o caminho **controller → model → view**:
-- **Controllers** (`index.php`, `catalogo.php`, `produto.php`, `carrinho.php`, `montador.php`, `conta.php`, `admin.php` na raiz): recebem o pedido, chamam o model e escolhem a view.
-- **Models** (`models/`): funções com as consultas SQL (prepared statements).
+## Arquitetura: MVC com classes
+Cada pedido segue o caminho **página → controller → model → view**:
+- **Páginas** (`index.php`, `catalogo.php`, `produto.php`... na raiz): só criam o controller e chamam a ação.
+- **Controllers** (`controllers/`): classes que recebem o pedido, usam os models e escolhem a view.
+- **Models** (`models/`): classes com as consultas SQL (prepared statements).
 - **Views** (`views/`): o HTML. `views/layout/` tem o cabeçalho e o rodapé; `views/componentes/` tem o card de produto.
 - `includes/`: configuração, conexão com o banco e funções de apoio.
 - `assets/`: CSS, JavaScript e imagens.

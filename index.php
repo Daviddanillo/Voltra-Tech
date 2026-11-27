@@ -1,9 +1,7 @@
 <?php
-// Controller da página inicial: busca os dados no model e entrega para a view
+// Página inicial: cria o controller e chama a ação
 require 'includes/conexao.php';
-require 'models/produto.php';
+require 'controllers/HomeController.php';
 
-$titulo = 'Página inicial';
-$produtos = listar_mais_vendidos($pdo, 10);
-
-require 'views/home.php';
+$controller = new HomeController($pdo);
+$controller->index();
