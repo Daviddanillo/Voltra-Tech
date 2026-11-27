@@ -28,3 +28,15 @@ Cada pedido segue o caminho **página → controller → model → view**:
 - `includes/`: configuração, conexão com o banco e funções de apoio.
 - `assets/`: CSS, JavaScript e imagens.
 - `sql/`: criação do banco (`schema.sql`) e dados iniciais (`seed.sql`).
+
+## Fotos dos produtos (SerpApi) – opcional
+As fotos foram buscadas no Google Imagens pela [SerpApi](https://serpapi.com), dando preferência às fotos de vitrine
+das lojas Pichau, KaBuM! e Terabyte e ao site do fabricante. O `seed.sql` já aponta para as imagens em
+`assets/img/produtos/`, então **não é preciso chave para instalar**.
+
+Para buscar fotos de produtos novos: coloque a chave em `$serpapi_chave` no `includes/config.php` e rode no terminal:
+```
+php sql/importar_produtos.php
+```
+O script só busca foto para produtos que ainda usam a ilustração padrão, roda só pelo terminal (nunca pelo navegador)
+e o site nunca chama a API ao abrir uma página. Uma foto também pode ser trocada pelo painel admin.
