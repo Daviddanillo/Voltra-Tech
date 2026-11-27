@@ -1,0 +1,77 @@
+-- Dados iniciais: admin de teste, 8 categorias e 50 produtos
+USE voltra_tech;
+
+-- Admin de teste: admin@voltra.test / voltra2026
+INSERT INTO usuarios (nome, email, telefone, senha_hash, tipo) VALUES
+('Administrador', 'admin@voltra.test', '(61) 99999-0000', '$2y$10$kz/Y3peeerZ0MyGXEKhUj.lmXgBuB2aqK.htOudP3yzrmRHiQYAaK', 'admin');
+
+INSERT INTO categorias (id, nome, slug) VALUES
+(1, 'Placas de vídeo', 'placas-de-video'),
+(2, 'Processadores', 'processadores'),
+(3, 'Placas-mãe', 'placas-mae'),
+(4, 'Memórias', 'memorias'),
+(5, 'Armazenamento', 'armazenamento'),
+(6, 'Fontes', 'fontes'),
+(7, 'Gabinetes', 'gabinetes'),
+(8, 'Periféricos', 'perifericos');
+
+-- soquete: CPU e placa-mãe | consumo_w: peças do PC | potencia_w: fontes
+INSERT INTO produtos (categoria_id, nome, descricao, preco, preco_antigo, estoque, imagem, soquete, consumo_w, potencia_w, em_oferta, vendidos) VALUES
+-- Placas de vídeo
+(1, 'Placa de Vídeo GeForce RTX 4060 8 GB GDDR6', 'Ótima para jogos em Full HD com DLSS 3 e Ray Tracing.', 1849.00, 2499.00, 7, 'gpu.svg', NULL, 115, NULL, 1, 312),
+(1, 'Placa de Vídeo GeForce RTX 4060 Ti 8 GB GDDR6', 'Desempenho alto em Full HD e bom em 1440p.', 2399.00, 2999.00, 10, 'gpu.svg', NULL, 160, NULL, 0, 210),
+(1, 'Placa de Vídeo GeForce RTX 4070 Super 12 GB GDDR6X', 'Feita para jogar em 1440p com tudo no máximo.', 4299.00, 5199.00, 6, 'gpu.svg', NULL, 220, NULL, 0, 150),
+(1, 'Placa de Vídeo GeForce RTX 4080 Super 16 GB GDDR6X', 'Placa topo de linha para jogos em 4K.', 7999.00, 9499.00, 3, 'gpu.svg', NULL, 320, NULL, 0, 40),
+(1, 'Placa de Vídeo Radeon RX 7600 8 GB GDDR6', 'Custo-benefício para jogos em Full HD.', 1699.00, 2199.00, 12, 'gpu.svg', NULL, 165, NULL, 0, 280),
+(1, 'Placa de Vídeo Radeon RX 7700 XT 12 GB GDDR6', '12 GB de memória para jogos em 1440p.', 3099.00, 3799.00, 8, 'gpu.svg', NULL, 245, NULL, 0, 95),
+(1, 'Placa de Vídeo GeForce RTX 3050 6 GB GDDR6', 'Entrada no mundo gamer com baixo consumo.', 1099.00, 1399.00, 15, 'gpu.svg', NULL, 70, NULL, 0, 190),
+-- Processadores
+(2, 'Processador AMD Ryzen 5 5600, 6 núcleos, AM4', '6 núcleos e 12 threads, ótimo para jogos.', 699.00, 999.00, 12, 'cpu.svg', 'AM4', 65, NULL, 1, 845),
+(2, 'Processador AMD Ryzen 7 5700X, 8 núcleos, AM4', '8 núcleos para jogar e fazer streaming.', 1099.00, 1499.00, 9, 'cpu.svg', 'AM4', 65, NULL, 0, 300),
+(2, 'Processador AMD Ryzen 5 7600, 6 núcleos, AM5', 'Plataforma AM5 com memória DDR5.', 1299.00, 1699.00, 10, 'cpu.svg', 'AM5', 65, NULL, 0, 260),
+(2, 'Processador AMD Ryzen 7 7800X3D, 8 núcleos, AM5', 'Um dos melhores processadores para jogos.', 2699.00, 3299.00, 5, 'cpu.svg', 'AM5', 120, NULL, 0, 220),
+(2, 'Processador Intel Core i5-12400F, 6 núcleos, LGA1700', 'Bom desempenho em jogos por um preço justo.', 799.00, 1099.00, 14, 'cpu.svg', 'LGA1700', 65, NULL, 0, 410),
+(2, 'Processador Intel Core i7-14700K, 20 núcleos, LGA1700', '20 núcleos para jogos e trabalho pesado.', 2599.00, 3199.00, 4, 'cpu.svg', 'LGA1700', 125, NULL, 0, 120),
+-- Placas-mãe
+(3, 'Placa-mãe ASUS Prime B550M-A, micro-ATX, AM4', 'Chipset B550, suporte a PCIe 4.0 e DDR4.', 799.00, 1099.00, 10, 'placa-mae.svg', 'AM4', 30, NULL, 0, 540),
+(3, 'Placa-mãe Gigabyte A520M K V2, micro-ATX, AM4', 'Placa simples e confiável para Ryzen AM4.', 549.00, 699.00, 15, 'placa-mae.svg', 'AM4', 30, NULL, 0, 180),
+(3, 'Placa-mãe Gigabyte B650M Gaming X AX, AM5', 'Wi-Fi 6E, DDR5 e PCIe 5.0 para SSD.', 1399.00, 1799.00, 7, 'placa-mae.svg', 'AM5', 30, NULL, 0, 140),
+(3, 'Placa-mãe ASRock B650M-HDV/M.2, AM5', 'Entrada na plataforma AM5 com DDR5.', 999.00, 1299.00, 8, 'placa-mae.svg', 'AM5', 30, NULL, 0, 110),
+(3, 'Placa-mãe MSI PRO B760M-P DDR4, LGA1700', 'Para Intel de 12ª a 14ª geração com DDR4.', 899.00, 1199.00, 9, 'placa-mae.svg', 'LGA1700', 30, NULL, 0, 160),
+(3, 'Placa-mãe ASUS TUF Gaming Z790-Plus, LGA1700', 'Chipset Z790 para processadores Intel K.', 2199.00, 2699.00, 4, 'placa-mae.svg', 'LGA1700', 30, NULL, 0, 60),
+-- Memórias
+(4, 'Memória 16 GB DDR4 3200 MHz (2 × 8 GB)', 'Kit dual channel para mais desempenho.', 279.00, 399.00, 5, 'memoria.svg', NULL, 5, NULL, 1, 401),
+(4, 'Memória Kingston Fury Beast 8 GB DDR4 3200 MHz', 'Módulo único de 8 GB com dissipador.', 149.00, 199.00, 30, 'memoria.svg', NULL, 5, NULL, 0, 350),
+(4, 'Memória Corsair Vengeance 32 GB DDR4 3600 MHz (2 × 16 GB)', '32 GB para jogos e edição de vídeo.', 499.00, 649.00, 12, 'memoria.svg', NULL, 5, NULL, 0, 170),
+(4, 'Memória Kingston Fury Beast 16 GB DDR5 5600 MHz', 'Memória DDR5 para plataformas novas.', 349.00, 449.00, 18, 'memoria.svg', NULL, 5, NULL, 0, 230),
+(4, 'Memória Corsair Vengeance 32 GB DDR5 6000 MHz (2 × 16 GB)', 'Kit DDR5 rápido, ideal para AM5.', 749.00, 949.00, 10, 'memoria.svg', NULL, 5, NULL, 0, 150),
+-- Armazenamento
+(5, 'SSD 1 TB NVMe M.2, leitura de 3500 MB/s', 'Sistema e jogos abrindo em segundos.', 399.00, 599.00, 19, 'ssd.svg', NULL, 5, NULL, 1, 528),
+(5, 'SSD Kingston NV2 500 GB NVMe M.2', 'SSD NVMe de entrada com ótimo preço.', 249.00, 329.00, 25, 'ssd.svg', NULL, 5, NULL, 0, 380),
+(5, 'SSD WD Blue SN580 1 TB NVMe M.2', 'Leitura de até 4150 MB/s.', 449.00, 599.00, 14, 'ssd.svg', NULL, 5, NULL, 0, 260),
+(5, 'SSD Samsung 990 Pro 2 TB NVMe M.2', 'SSD PCIe 4.0 de alto desempenho.', 1199.00, 1499.00, 6, 'ssd.svg', NULL, 5, NULL, 0, 90),
+(5, 'SSD Kingston A400 480 GB SATA', 'Ideal para dar vida nova a PCs antigos.', 199.00, 279.00, 30, 'ssd.svg', NULL, 5, NULL, 0, 450),
+(5, 'HD Seagate Barracuda 2 TB 7200 RPM', 'Muito espaço para arquivos e backups.', 399.00, 499.00, 11, 'ssd.svg', NULL, 5, NULL, 0, 120),
+-- Fontes
+(6, 'Fonte 650 W 80 Plus Bronze, PFC ativo', 'Potência de sobra para PCs gamer.', 379.00, 549.00, 10, 'fonte.svg', NULL, NULL, 650, 0, 470),
+(6, 'Fonte 400 W 80 Plus White', 'Para PCs de escritório e montagens simples.', 199.00, 269.00, 15, 'fonte.svg', NULL, NULL, 400, 0, 140),
+(6, 'Fonte Corsair CV550 550 W 80 Plus Bronze', 'Boa escolha para PCs gamer de entrada.', 349.00, 449.00, 12, 'fonte.svg', NULL, NULL, 550, 0, 230),
+(6, 'Fonte MSI MAG A750GL 750 W 80 Plus Gold', 'Modular, com certificação Gold.', 649.00, 849.00, 8, 'fonte.svg', NULL, NULL, 750, 0, 160),
+(6, 'Fonte Corsair RM850e 850 W 80 Plus Gold', 'Silenciosa e eficiente para placas potentes.', 899.00, 1149.00, 5, 'fonte.svg', NULL, NULL, 850, 0, 90),
+(6, 'Fonte Corsair HX1000i 1000 W 80 Plus Platinum', 'Para montagens topo de linha.', 1699.00, 1999.00, 3, 'fonte.svg', NULL, NULL, 1000, 0, 30),
+-- Gabinetes
+(7, 'Gabinete Gamer Rise Mode Galaxy Glass, lateral de vidro', 'Lateral e frente de vidro temperado.', 299.00, 399.00, 10, 'gabinete.svg', NULL, NULL, NULL, 0, 210),
+(7, 'Gabinete Montech AIR 903 MAX, 4 fans', 'Ótimo fluxo de ar com 4 fans inclusos.', 499.00, 649.00, 8, 'gabinete.svg', NULL, NULL, NULL, 0, 130),
+(7, 'Gabinete NZXT H5 Flow, mid-tower', 'Visual limpo e boa ventilação.', 699.00, 899.00, 6, 'gabinete.svg', NULL, NULL, NULL, 0, 90),
+(7, 'Gabinete Lian Li Lancool 216 RGB', 'Espaço para placas grandes e fans RGB.', 849.00, 1099.00, 4, 'gabinete.svg', NULL, NULL, NULL, 0, 70),
+(7, 'Gabinete Gamer Aerocool Cylon Mini, micro-ATX', 'Compacto e com iluminação RGB.', 229.00, 299.00, 14, 'gabinete.svg', NULL, NULL, NULL, 0, 160),
+-- Periféricos
+(8, 'Monitor Gamer 27" QHD 165 Hz, painel IPS', 'Imagem nítida e fluida para jogos.', 1399.00, 1999.00, 9, 'monitor.svg', NULL, NULL, NULL, 1, 196),
+(8, 'Monitor Gamer LG UltraGear 24" Full HD 180 Hz', 'Tempo de resposta de 1 ms.', 899.00, 1199.00, 10, 'monitor.svg', NULL, NULL, NULL, 0, 240),
+(8, 'Teclado Mecânico ABNT2 RGB, switch red', 'Switch linear, macio e silencioso.', 229.00, 349.00, 20, 'teclado.svg', NULL, NULL, NULL, 0, 410),
+(8, 'Headset Gamer 7.1 com microfone removível', 'Som surround 7.1 para ouvir cada passo.', 249.00, 399.00, 18, 'headset.svg', NULL, NULL, NULL, 0, 380),
+(8, 'Mouse Gamer Logitech G203 Lightsync, 8000 DPI', 'Leve, preciso e com RGB.', 129.00, 199.00, 35, 'mouse.svg', NULL, NULL, NULL, 0, 620),
+(8, 'Mouse sem fio Logitech G Pro X Superlight', 'Apenas 63 g, sem fio e sem atraso.', 699.00, 899.00, 7, 'mouse.svg', NULL, NULL, NULL, 0, 120),
+(8, 'Mousepad Gamer Grande 90 × 40 cm', 'Cabe o teclado e o mouse com folga.', 79.00, 119.00, 40, 'mouse.svg', NULL, NULL, NULL, 0, 300),
+(8, 'Webcam Logitech C920 Full HD 1080p', 'Para chamadas e lives com boa imagem.', 399.00, 549.00, 12, 'monitor.svg', NULL, NULL, NULL, 0, 110),
+(8, 'Microfone HyperX SoloCast USB', 'Microfone USB para lives e reuniões.', 299.00, 399.00, 10, 'headset.svg', NULL, NULL, NULL, 0, 90);
