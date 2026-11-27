@@ -1,5 +1,4 @@
 <?php
-// Página do produto: cria o controller e chama a ação
 require 'includes/conexao.php';
 require 'controllers/ProdutoController.php';
 

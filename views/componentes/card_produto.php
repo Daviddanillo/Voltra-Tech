@@ -1,5 +1,5 @@
 <?php
-// Card de produto: incluído dentro de um foreach, recebe a variável $produto
+// Usado dentro de um foreach: recebe o $produto da vez
 $pix = $produto['preco'] * 0.9;
 $desconto = round((1 - $pix / $produto['preco_antigo']) * 100);
 $link = 'produto.php?id=' . $produto['id'];

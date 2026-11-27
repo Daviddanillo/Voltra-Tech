@@ -1,5 +1,4 @@
 <?php
-// Model de produtos: todas as consultas SQL da tabela produtos ficam nesta classe
 class Produto {
     private $pdo;
 
@@ -18,7 +17,7 @@ class Produto {
         return $this->pdo->query('SELECT * FROM produtos WHERE em_oferta = 1 ORDER BY vendidos DESC')->fetchAll();
     }
 
-    // Produto com o nome e o slug da categoria (para o caminho "Início > Categoria > Produto")
+    // Traz junto o nome da categoria, usado no caminho do topo da página
     public function buscar($id) {
         $sql = $this->pdo->prepare('SELECT p.*, c.nome AS categoria, c.slug
                                     FROM produtos p JOIN categorias c ON c.id = p.categoria_id
@@ -33,7 +32,7 @@ class Produto {
         return $sql->fetchAll();
     }
 
-    // Catálogo: monta o WHERE só com os filtros preenchidos; os valores vão sempre por "?"
+    // Só entra no SQL o filtro que foi preenchido. Os valores vão separados, pelo "?", o que evita SQL Injection
     public function filtrar($categoria_id, $busca, $preco_min, $preco_max, $ordem) {
         $sql = 'SELECT * FROM produtos WHERE preco * 0.9 BETWEEN ? AND ?';
         $valores = [$preco_min, $preco_max];

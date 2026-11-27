@@ -1,7 +1,6 @@
 <?php
 require_once 'models/Produto.php';
 
-// Controller da página do produto (RF08)
 class ProdutoController {
     private $pdo;
 
@@ -13,7 +12,7 @@ class ProdutoController {
         $produtoModel = new Produto($this->pdo);
         $produto = $produtoModel->buscar($id);
 
-        // Produto que não existe: volta para o catálogo
+        // Se o produto não existe, volta para o catálogo
         if (!$produto) {
             header('Location: catalogo.php');
             exit;

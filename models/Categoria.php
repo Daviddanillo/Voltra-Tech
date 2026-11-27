@@ -1,5 +1,4 @@
 <?php
-// Model de categorias
 class Categoria {
     private $pdo;
 

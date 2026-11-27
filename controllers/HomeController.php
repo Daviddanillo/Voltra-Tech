@@ -2,7 +2,6 @@
 require_once 'models/Produto.php';
 require_once 'models/Categoria.php';
 
-// Controller da página inicial (RF03, RF04)
 class HomeController {
     private $pdo;
 

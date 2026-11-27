@@ -21,7 +21,6 @@ body {
   color: var(--escuro);
 }
 
-/* Conteúdo centralizado com no máximo 1280 px */
 .container-voltra {
   max-width: 1280px;
   margin: 0 auto;
@@ -92,6 +91,7 @@ body {
 .departamento:hover { border-color: var(--azul); color: var(--azul); }
 .caixa-preco { border: 1px solid var(--borda); border-radius: 10px; padding: 16px; }
 .img-grande { width: 100%; max-height: 360px; object-fit: contain; }
+.img-carrinho { width: 64px; height: 48px; object-fit: contain; }
 
 /* Rodapé */
 .rodape { background: var(--escuro); color: #D1D5DB; }

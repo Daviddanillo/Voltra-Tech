@@ -11,7 +11,6 @@
 </head>
 <body>
 <header>
-  <!-- Faixa 1: aviso do topo -->
   <div class="faixa-topo small py-1">
     <div class="container-voltra d-flex justify-content-between">
       <span><strong>Frete grátis</strong> para todo o Brasil em compras acima de R$ 1.000</span>
@@ -19,7 +18,6 @@
     </div>
   </div>
 
-  <!-- Faixa 2: logo, busca, conta e carrinho -->
   <div class="barra-azul py-2">
     <div class="container-voltra d-flex flex-wrap align-items-center gap-3">
       <a href="index.php" class="logo text-white text-decoration-none fw-bold fs-4">
@@ -52,7 +50,6 @@
     </div>
   </div>
 
-  <!-- Faixa 3: menu -->
   <nav class="menu bg-white border-bottom small">
     <div class="container-voltra d-flex gap-4 py-2 overflow-auto text-nowrap">
       <a href="catalogo.php"><i class="bi bi-list"></i> Departamentos</a>

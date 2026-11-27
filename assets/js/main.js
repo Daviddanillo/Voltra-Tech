@@ -1,6 +1,3 @@
-// Funções usadas em várias páginas: contador, frete, ordenação e cupom
-
-// Tabela de frete por região (RN06)
 const tabelaFrete = {
   'Distrito Federal': 15,
   'Centro-Oeste': 25,
@@ -8,12 +5,11 @@ const tabelaFrete = {
   'Norte e Nordeste': 45
 };
 
-// Formata número como dinheiro: 1234.5 -> "R$ 1.234,50"
 function formatarDinheiro(valor) {
   return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 }
 
-// Frete grátis quando o subtotal passa de R$ 1.000 (RN07)
+// Acima de R$ 1.000 o frete é grátis
 function calcularFrete(regiao, subtotal) {
   if (subtotal > 1000) {
     return 0;
@@ -21,7 +17,7 @@ function calcularFrete(regiao, subtotal) {
   return tabelaFrete[regiao];
 }
 
-// Contador das ofertas do dia: mostra quanto falta até a meia-noite (RN13)
+// As ofertas do dia acabam à meia-noite
 function atualizarContador() {
   const agora = new Date();
   const meiaNoite = new Date();
@@ -36,13 +32,12 @@ function atualizarContador() {
     String(horas).padStart(2, '0') + ':' + String(minutos).padStart(2, '0') + ':' + String(segundos).padStart(2, '0');
 }
 
-// Só liga o contador se a página tiver um
 if (document.getElementById('contador')) {
   atualizarContador();
   setInterval(atualizarContador, 1000);
 }
 
-// Catálogo: ao trocar a ordenação, envia o formulário de filtros sozinho
+// No catálogo, reordena assim que o usuário troca a opção
 const campoOrdem = document.getElementById('ordem');
 if (campoOrdem) {
   campoOrdem.addEventListener('change', function () {
@@ -50,7 +45,6 @@ if (campoOrdem) {
   });
 }
 
-// Página inicial: copia o cupom e avisa o usuário
 const botaoCupom = document.getElementById('copiar-cupom');
 if (botaoCupom) {
   botaoCupom.addEventListener('click', function () {
@@ -59,7 +53,7 @@ if (botaoCupom) {
   });
 }
 
-// Página do produto: calcula o frete pela região e pela quantidade
+// Na página do produto, o frete muda com a região e com a quantidade
 const campoRegiao = document.getElementById('regiao-frete');
 
 function mostrarFreteProduto() {
@@ -81,4 +75,27 @@ function mostrarFreteProduto() {
 if (campoRegiao) {
   campoRegiao.addEventListener('change', mostrarFreteProduto);
   document.getElementById('quantidade').addEventListener('input', mostrarFreteProduto);
+}
+
+// Avisa o erro antes de enviar. O servidor confere de novo, porque o JS pode ser desligado.
+const formCadastro = document.getElementById('form-cadastro');
+if (formCadastro) {
+  formCadastro.addEventListener('submit', function (evento) {
+    const senha = document.getElementById('senha').value;
+    const confirmacao = document.getElementById('confirmacao').value;
+    const aviso = document.getElementById('erro-cadastro');
+    let erro = '';
+
+    if (senha.length < 8) {
+      erro = 'A senha precisa ter pelo menos 8 caracteres.';
+    } else if (senha != confirmacao) {
+      erro = 'As senhas não são iguais.';
+    }
+
+    if (erro != '') {
+      evento.preventDefault();
+      aviso.textContent = erro;
+      aviso.classList.remove('d-none');
+    }
+  });
 }

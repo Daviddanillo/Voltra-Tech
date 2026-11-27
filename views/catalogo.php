@@ -7,7 +7,6 @@
   <small class="fs-6 fw-normal text-secondary"><?= count($produtos) ?> produtos encontrados</small></h1>
 
 <div class="row g-3 mt-1">
-  <!-- Filtros: formulário GET, então os filtros ficam na URL -->
   <aside class="col-lg-3">
     <form id="filtros" action="catalogo.php" method="get" class="painel p-3">
       <div class="d-flex justify-content-between mb-3">
@@ -44,7 +43,7 @@
   <section class="col-lg-9">
     <div class="painel p-2 px-3 mb-3 d-flex justify-content-end align-items-center gap-2">
       <label for="ordem" class="small">Ordenar por</label>
-      <!-- form="filtros": o select faz parte do formulário de filtros; o main.js envia ao trocar -->
+      <!-- form="filtros" liga este select ao formulário da lateral -->
       <select id="ordem" name="ordem" form="filtros" class="form-select w-auto">
         <option value="vendidos" <?= $ordem == 'vendidos' ? 'selected' : '' ?>>Mais vendidos</option>
         <option value="menor" <?= $ordem == 'menor' ? 'selected' : '' ?>>Menor preço</option>

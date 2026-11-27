@@ -1,5 +1,4 @@
 <?php
-// Página inicial: cria o controller e chama a ação
 require 'includes/conexao.php';
 require 'controllers/HomeController.php';
 

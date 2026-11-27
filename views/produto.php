@@ -19,7 +19,6 @@
     <h1 class="h3 fw-bold mt-2"><?= escapar($produto['nome']) ?></h1>
     <p class="small text-secondary">Código: <?= $produto['id'] ?></p>
 
-    <!-- Ancoragem de preço: "De" riscado e o Pix em destaque -->
     <div class="caixa-preco bg-white mb-3">
       <p class="small text-secondary mb-0">De <s><?= brl($produto['preco_antigo']) ?></s> por</p>
       <p class="mb-0"><span class="preco fs-2"><?= brl($pix) ?></span> à vista no Pix</p>
@@ -27,7 +26,6 @@
       <p class="mb-0">ou <strong><?= brl($produto['preco']) ?></strong> em até <strong>12x de <?= brl($produto['preco'] / 12) ?></strong> sem juros no cartão</p>
     </div>
 
-    <!-- Estoque e urgência -->
     <?php if ($produto['estoque'] == 0) { ?>
       <p class="text-danger fw-semibold">Produto esgotado</p>
     <?php } elseif ($produto['estoque'] <= 10) { ?>
@@ -39,14 +37,13 @@
     <div class="d-flex gap-2 mb-3">
       <label for="quantidade" class="visually-hidden">Quantidade</label>
       <input type="number" id="quantidade" class="form-control w-auto" value="1" min="1" max="<?= $produto['estoque'] ?>">
-      <button type="button" class="btn btn-primary btn-lg flex-grow-1 btn-comprar" <?= $produto['estoque'] == 0 ? 'disabled' : '' ?>
+      <button type="button" id="comprar-produto" class="btn btn-primary btn-lg flex-grow-1 btn-comprar" <?= $produto['estoque'] == 0 ? 'disabled' : '' ?>
         data-id="<?= $produto['id'] ?>" data-nome="<?= escapar($produto['nome']) ?>" data-preco="<?= $produto['preco'] ?>"
         data-estoque="<?= $produto['estoque'] ?>" data-imagem="<?= escapar($produto['imagem']) ?>">
         <i class="bi bi-cart"></i> Adicionar ao carrinho
       </button>
     </div>
 
-    <!-- Frete por região, calculado no main.js -->
     <div class="painel p-3 mb-3">
       <label for="regiao-frete" class="fw-bold mb-2"><i class="bi bi-truck"></i> Calcule o frete</label>
       <select id="regiao-frete" class="form-select" data-preco="<?= $produto['preco'] ?>">

@@ -29,12 +29,18 @@
   </div>
 </footer>
 
-<!-- Botão flutuante de WhatsApp (apenas um link) -->
 <a href="https://wa.me/5561999999999" class="btn-whatsapp" target="_blank" aria-label="Falar no WhatsApp">
   <i class="bi bi-whatsapp"></i>
 </a>
 
+<div class="toast-container position-fixed bottom-0 start-0 p-3">
+  <div id="aviso" class="toast text-bg-dark" role="status">
+    <div class="toast-body" id="aviso-texto"></div>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/carrinho.js"></script>
 </body>
 </html>

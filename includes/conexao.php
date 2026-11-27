@@ -1,5 +1,5 @@
 <?php
-// Toda página começa incluindo este arquivo: conecta ao banco, abre a sessão e carrega as funções
+// Toda página começa por aqui: conecta ao banco e abre a sessão
 require __DIR__ . '/config.php';
 
 $pdo = new PDO("mysql:host=$db_host;dbname=$db_nome;charset=utf8mb4", $db_usuario, $db_senha);

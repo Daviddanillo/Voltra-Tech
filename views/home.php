@@ -9,7 +9,7 @@ $icones = [
 ];
 ?>
 
-<!-- Banner rotativo (carrossel do Bootstrap) -->
+<!-- Banner -->
 <div id="banner" class="carousel slide banner mb-4" data-bs-ride="carousel">
   <div class="carousel-inner">
     <div class="carousel-item active">
@@ -45,7 +45,7 @@ $icones = [
   <div class="col-6 col-md-3 p-3"><i class="bi bi-shield-check fs-4 text-primary"></i> <strong>Compra segura</strong><br>Site protegido e garantia</div>
 </div>
 
-<!-- Ofertas do dia com contador (RF04, RN13) -->
+<!-- Ofertas do dia -->
 <section id="ofertas" class="painel ofertas p-3 mb-4">
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <h2 class="h4 fw-bold mb-0"><i class="bi bi-lightning-fill texto-laranja"></i> Ofertas do dia
@@ -72,7 +72,7 @@ $icones = [
   </div>
 </section>
 
-<!-- Montador e cupom de primeira compra -->
+<!-- Montador e cupom -->
 <div class="row g-3 mb-4">
   <div class="col-md-6">
     <div class="banner h-100 p-4">

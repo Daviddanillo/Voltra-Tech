@@ -2,7 +2,6 @@
 require_once 'models/Produto.php';
 require_once 'models/Categoria.php';
 
-// Controller do catálogo: lê os filtros da URL e pede ao model (RF05–RF07)
 class CatalogoController {
     private $pdo;
 
@@ -14,7 +13,6 @@ class CatalogoController {
         $produtoModel = new Produto($this->pdo);
         $categoriaModel = new Categoria($this->pdo);
 
-        // Filtros vindos da URL (formulário com method="get")
         $categoria = null;
         if (!empty($_GET['categoria'])) {
             $categoria = $categoriaModel->buscarPorSlug($_GET['categoria']);
