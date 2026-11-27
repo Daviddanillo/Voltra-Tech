@@ -70,6 +70,18 @@ class PedidoController {
         $total = round($subtotal - $desconto + $frete, 2);
         $numero = $pedidoModel->salvar($usuario_id, $_POST['regiao'], $frete, $cupom ?: null, $pagamento, $parcelas, $total, $itens);
 
+        // Redireciona depois de salvar: assim o F5 não envia a compra de novo
+        $_SESSION['pedido'] = ['numero' => $numero, 'total' => $total, 'pagamento' => $pagamento,
+                               'parcelas' => $parcelas, 'regiao' => $_POST['regiao']];
+        header('Location: finalizar.php');
+    }
+
+    public function confirmado() {
+        if (!isset($_SESSION['pedido'])) {
+            header('Location: index.php');
+            exit;
+        }
+        $pedido = $_SESSION['pedido'];
         $titulo = 'Pedido confirmado';
         require 'views/pedido_confirmado.php';
     }

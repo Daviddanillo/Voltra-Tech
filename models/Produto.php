@@ -58,4 +58,41 @@ class Produto {
         $consulta->execute($valores);
         return $consulta->fetchAll();
     }
+
+    public function listarPorCategoria($slug) {
+        $sql = $this->pdo->prepare('SELECT p.* FROM produtos p JOIN categorias c ON c.id = p.categoria_id
+                                    WHERE c.slug = ? AND p.estoque > 0 ORDER BY p.preco');
+        $sql->execute([$slug]);
+        return $sql->fetchAll();
+    }
+
+    public function contarResumo() {
+        return $this->pdo->query('SELECT COUNT(*) AS total, SUM(estoque = 0) AS sem_estoque FROM produtos')->fetch();
+    }
+
+    // Os mesmos campos servem para cadastrar e para editar, sempre nesta ordem
+    private $campos = 'categoria_id = ?, nome = ?, descricao = ?, preco = ?, preco_antigo = ?,
+                       estoque = ?, soquete = ?, consumo_w = ?, potencia_w = ?, imagem = ?';
+
+    public function inserir($dados) {
+        $sql = $this->pdo->prepare('INSERT INTO produtos SET ' . $this->campos);
+        $sql->execute($dados);
+    }
+
+    public function atualizar($id, $dados) {
+        $dados[] = $id;
+        $sql = $this->pdo->prepare('UPDATE produtos SET ' . $this->campos . ' WHERE id = ?');
+        $sql->execute($dados);
+    }
+
+    // Produto que já está em algum pedido não pode sumir, senão o histórico quebra
+    public function excluir($id) {
+        try {
+            $sql = $this->pdo->prepare('DELETE FROM produtos WHERE id = ?');
+            $sql->execute([$id]);
+            return true;
+        } catch (PDOException $erro) {
+            return false;
+        }
+    }
 }

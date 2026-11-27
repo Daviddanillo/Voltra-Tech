@@ -99,3 +99,12 @@ if (formCadastro) {
     }
   });
 }
+
+// Painel: pede confirmação antes de excluir um produto
+document.querySelectorAll('.form-excluir').forEach(function (form) {
+  form.addEventListener('submit', function (evento) {
+    if (!confirm('Excluir "' + form.dataset.nome + '"? Essa ação não pode ser desfeita.')) {
+      evento.preventDefault();
+    }
+  });
+});
