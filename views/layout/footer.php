@@ -40,8 +40,9 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="assets/js/main.js"></script>
-<script src="assets/js/carrinho.js"></script>
-<?php if (isset($script_pagina)) { ?><script src="assets/js/<?= $script_pagina ?>"></script><?php } ?>
+<!-- O ?v= com a data do arquivo faz o navegador baixar o JS de novo sempre que ele muda -->
+<script src="assets/js/main.js?v=<?= filemtime('assets/js/main.js') ?>"></script>
+<script src="assets/js/carrinho.js?v=<?= filemtime('assets/js/carrinho.js') ?>"></script>
+<?php if (isset($script_pagina)) { ?><script src="assets/js/<?= $script_pagina ?>?v=<?= filemtime('assets/js/' . $script_pagina) ?>"></script><?php } ?>
 </body>
 </html>

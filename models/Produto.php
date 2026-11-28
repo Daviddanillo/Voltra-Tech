@@ -11,6 +11,25 @@ class Produto extends Base {
         return $this->pdo->query('SELECT * FROM produtos WHERE em_oferta = 1 ORDER BY vendidos DESC')->fetchAll();
     }
 
+    // Os últimos cadastrados: produto novo no admin aparece aqui sozinho
+    public function listarNovidades($limite) {
+        $sql = $this->pdo->prepare('SELECT * FROM produtos WHERE estoque > 0 ORDER BY criado_em DESC, id DESC LIMIT ?');
+        $sql->bindValue(1, $limite, PDO::PARAM_INT);
+        $sql->execute();
+        return $sql->fetchAll();
+    }
+
+    // Maior desconto no Pix, menor preço e a foto do mais vendido de uma categoria (usado no banner)
+    public function resumoCategoria($slug) {
+        $sql = $this->pdo->prepare('SELECT MAX(ROUND((1 - p.preco * 0.9 / p.preco_antigo) * 100)) AS desconto,
+                                    MIN(p.preco * 0.9) AS a_partir,
+                                    (SELECT imagem FROM produtos WHERE categoria_id = c.id ORDER BY vendidos DESC LIMIT 1) AS imagem
+                                    FROM produtos p JOIN categorias c ON c.id = p.categoria_id
+                                    WHERE c.slug = ? AND p.estoque > 0 GROUP BY c.id');
+        $sql->execute([$slug]);
+        return $sql->fetch();
+    }
+
     public function buscar($id) {
         $sql = $this->pdo->prepare('SELECT p.*, c.nome AS categoria, c.slug
                                     FROM produtos p JOIN categorias c ON c.id = p.categoria_id

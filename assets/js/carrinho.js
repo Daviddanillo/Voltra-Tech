@@ -50,7 +50,24 @@ function adicionarAoCarrinho(botao, quantidade) {
 
   item.quantidade = item.quantidade + quantidade;
   salvarCarrinho(carrinho);
-  avisar(item.nome + ' foi para o carrinho.');
+  mostrarAdicionado(botao);
+}
+
+// O próprio botão confirma a compra por 1,5 s e o ícone do carrinho pulsa
+function mostrarAdicionado(botao) {
+  if (botao.classList.contains('adicionado')) {
+    return;
+  }
+  const textoOriginal = botao.innerHTML;
+  const icone = document.getElementById('icone-carrinho');
+  botao.innerHTML = '<i class="bi bi-check-lg"></i> Adicionado';
+  botao.classList.add('adicionado');
+  icone.classList.add('pulsar');
+  setTimeout(function () {
+    botao.innerHTML = textoOriginal;
+    botao.classList.remove('adicionado');
+    icone.classList.remove('pulsar');
+  }, 1500);
 }
 
 atualizarCabecalho();

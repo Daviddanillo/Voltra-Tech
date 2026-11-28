@@ -1,103 +1,143 @@
 <?php include 'views/layout/header.php'; ?>
 
-<div id="banner" class="carousel slide banner mb-4" data-bs-ride="carousel">
-  <div class="carousel-inner">
-    <div class="carousel-item active">
-      <div class="banner-conteudo d-flex align-items-center gap-4">
-        <div class="flex-grow-1">
-          <span class="badge bg-laranja mb-3">Semana Voltra · só até domingo</span>
-          <h1 class="display-5 fw-bold">Placas de vídeo com até 33% de desconto</h1>
-          <p class="fs-5">a partir de <strong class="fs-3">R$ 989,10</strong> no Pix</p>
-          <a href="catalogo.php?categoria=placas-de-video" class="btn btn-light btn-lg">Ver placas de vídeo</a>
+<div class="row g-3 mb-4">
+  <section class="col-lg-8">
+    <div class="hero-build h-100 p-4 p-lg-5">
+      <div class="row g-4 g-lg-5">
+        <div class="col-md-6 d-flex flex-column justify-content-center">
+          <p class="rotulo mb-3"><i class="bi bi-lightning-charge-fill"></i> Voltra Build</p>
+          <h1 class="mb-3">Monte seu PC sem errar nenhuma peça</h1>
+          <p class="texto-suave mb-4">Você escolhe as peças. O Voltra Build confere se o soquete encaixa e se a fonte aguenta antes de você pagar.</p>
+          <div><a href="montador.php" class="btn btn-destaque btn-lg px-4">Montar meu PC</a></div>
         </div>
-        <img src="assets/img/produtos/produto-1.jpg" alt="Placa de vídeo MSI GeForce RTX 4060" class="banner-foto d-none d-md-block">
+        <?php if (count($montagem) == 4) { ?>
+          <div class="col-md-6">
+            <p class="rotulo mb-1 d-none d-md-block">Montagem conferida</p>
+            <?php $etapas = ['Processador', 'Placa-mãe', 'Placa de vídeo', 'Fonte']; ?>
+            <?php foreach ($montagem as $i => $peca) { ?>
+              <a href="produto.php?id=<?= $peca['id'] ?>" class="peca-montagem d-none d-md-flex align-items-center gap-3 py-2 text-white text-decoration-none">
+                <img src="assets/img/produtos/<?= escapar($peca['imagem']) ?>" alt="">
+                <span class="flex-grow-1 overflow-hidden">
+                  <span class="d-block small texto-suave"><?= $etapas[$i] ?></span>
+                  <span class="d-block small text-truncate"><?= escapar($peca['nome']) ?></span>
+                </span>
+                <span class="spec"><?= escapar($peca['soquete'] ?: ($peca['potencia_w'] ?: $peca['consumo_w']) . ' W') ?></span>
+              </a>
+            <?php } ?>
+            <?php if ($montagem[0]['soquete'] == $montagem[1]['soquete']) { ?>
+              <p class="small confere mb-1 mt-3"><i class="bi bi-check-square-fill"></i> Processador e placa-mãe no soquete <?= escapar($montagem[0]['soquete']) ?></p>
+            <?php } ?>
+            <?php if ($montagem[3]['potencia_w'] >= $fonte_minima) { ?>
+              <p class="small confere mb-0"><i class="bi bi-check-square-fill"></i> Fonte de <?= $montagem[3]['potencia_w'] ?> W, a montagem pede <?= $fonte_minima ?> W</p>
+            <?php } ?>
+          </div>
+        <?php } ?>
       </div>
     </div>
-    <div class="carousel-item">
-      <div class="banner-conteudo d-flex align-items-center gap-4">
-        <div class="flex-grow-1">
-          <span class="badge bg-laranja mb-3"><i class="bi bi-lightning-fill"></i> Voltra Build</span>
-          <h2 class="display-5 fw-bold">Monte seu PC peça por peça</h2>
-          <p class="fs-5">A gente confere se as peças são compatíveis para você.</p>
-          <a href="montador.php" class="btn btn-light btn-lg">Abrir o Voltra Build</a>
+  </section>
+
+  <div class="col-lg-4 d-flex flex-column gap-3">
+    <?php if ($promo) { ?>
+      <a href="catalogo.php?categoria=placas-de-video" class="painel banner-secundario bloco-promo p-4 d-flex align-items-center gap-3 text-reset text-decoration-none flex-grow-1">
+        <div>
+          <p class="rotulo texto-destaque mb-1">Placas de vídeo</p>
+          <h2 class="h4">Até <?= $promo['desconto'] ?>% de desconto</h2>
+          <p class="small mb-0">a partir de</p>
+          <p class="mb-0"><strong class="preco"><?= brl($promo['a_partir']) ?></strong> <span class="small">no Pix</span></p>
         </div>
-        <img src="assets/img/produtos/produto-37.jpg" alt="Gabinete Rise Mode Galaxy Glass com fans iluminados" class="banner-foto d-none d-md-block">
-      </div>
+        <img src="assets/img/produtos/<?= escapar($promo['imagem']) ?>" alt="">
+      </a>
+    <?php } ?>
+    <div class="painel banner-secundario p-4 flex-grow-1">
+      <p class="rotulo texto-destaque mb-1">Primeira compra</p>
+      <h2 class="h4">5% off com o cupom <span class="text-nowrap">BEMVINDO5</span></h2>
+      <p class="small texto-cinza">Vale no cartão. Não soma com o desconto do Pix.</p>
+      <button type="button" id="copiar-cupom" class="btn btn-outline-primary btn-sm">Copiar cupom</button>
     </div>
   </div>
-  <button class="carousel-control-prev" type="button" data-bs-target="#banner" data-bs-slide="prev" aria-label="Anterior">
-    <span class="carousel-control-prev-icon"></span>
-  </button>
-  <button class="carousel-control-next" type="button" data-bs-target="#banner" data-bs-slide="next" aria-label="Próximo">
-    <span class="carousel-control-next-icon"></span>
-  </button>
 </div>
 
-<div class="painel row g-0 text-center text-md-start small mb-4">
-  <div class="col-6 col-md-3 p-3"><i class="bi bi-qr-code fs-4 text-primary"></i> <strong>10% off no Pix</strong><br>Desconto em todo o site</div>
-  <div class="col-6 col-md-3 p-3"><i class="bi bi-credit-card fs-4 text-primary"></i> <strong>12x sem juros</strong><br>No cartão de crédito</div>
-  <div class="col-6 col-md-3 p-3"><i class="bi bi-truck fs-4 text-primary"></i> <strong>Frete grátis</strong><br>Acima de R$ 1.000</div>
-  <div class="col-6 col-md-3 p-3"><i class="bi bi-shield-check fs-4 text-primary"></i> <strong>Compra segura</strong><br>Site protegido e garantia</div>
+<div class="row g-3 small mb-5">
+  <div class="col-6 col-lg-3"><i class="bi bi-qr-code fs-5 texto-destaque"></i> <strong>10% off no Pix</strong><br><span class="texto-cinza">Em todo o site</span></div>
+  <div class="col-6 col-lg-3"><i class="bi bi-credit-card fs-5 texto-destaque"></i> <strong>12x sem juros</strong><br><span class="texto-cinza">No cartão de crédito</span></div>
+  <div class="col-6 col-lg-3"><i class="bi bi-truck fs-5 texto-destaque"></i> <strong>Frete grátis</strong><br><span class="texto-cinza">Em compras acima de R$ 1.000</span></div>
+  <div class="col-6 col-lg-3"><i class="bi bi-shield-check fs-5 texto-destaque"></i> <strong>Garantia de 12 meses</strong><br><span class="texto-cinza">E troca em até 7 dias</span></div>
 </div>
 
-<section id="ofertas" class="painel p-3 mb-4">
-  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <h2 class="h4 fw-bold mb-0"><i class="bi bi-lightning-fill texto-laranja"></i> Ofertas do dia
-      <small class="fs-6 fw-normal text-secondary">Preços que acabam à meia-noite</small></h2>
-    <div>Termina em <span id="contador" class="contador">00:00:00</span></div>
+<section id="ofertas" class="faixa-ofertas p-3 p-lg-4 mb-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+    <div>
+      <h2 class="titulo-secao">Ofertas do dia</h2>
+      <p class="small texto-suave mb-0">Os preços voltam ao normal à meia-noite</p>
+    </div>
+    <div class="small">Termina em <span id="contador" class="contador">00:00:00</span></div>
   </div>
   <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3">
     <?php foreach ($ofertas as $produto) { include 'views/componentes/card_produto.php'; } ?>
   </div>
 </section>
 
-<section class="mb-4">
-  <h2 class="h4 fw-bold mb-3">Navegue por departamento</h2>
-  <div class="row g-2">
+<section class="mb-5">
+  <h2 class="titulo-secao mb-3">Departamentos</h2>
+  <div class="row g-2 text-center">
     <?php foreach ($categorias as $categoria) { ?>
       <div class="col-3 col-lg">
-        <a href="catalogo.php?categoria=<?= escapar($categoria['slug']) ?>" class="painel departamento d-block text-center p-3 h-100">
-          <img src="assets/img/produtos/<?= escapar($categoria['imagem']) ?>" alt="" class="img-departamento">
-          <span class="d-block small mt-2"><?= escapar($categoria['nome']) ?></span>
+        <a href="catalogo.php?categoria=<?= escapar($categoria['slug']) ?>" class="departamento h-100">
+          <img src="assets/img/produtos/<?= escapar($categoria['imagem']) ?>" alt="">
+          <span class="d-block mt-2"><?= escapar($categoria['nome']) ?></span>
         </a>
       </div>
     <?php } ?>
   </div>
 </section>
 
-<div class="row g-3 mb-4">
-  <div class="col-md-6">
-    <div class="banner h-100 p-4">
-      <p class="mb-1"><span class="badge bg-laranja"><i class="bi bi-lightning-fill"></i> Voltra Build</span></p>
-      <h2 class="h4 fw-bold">Monte seu PC do seu jeito</h2>
-      <p>Escolha peça por peça. A gente avisa se alguma não for compatível.</p>
-      <a href="montador.php" class="btn btn-light">Abrir o Voltra Build</a>
-    </div>
-  </div>
-  <div class="col-md-6">
-    <div class="painel cupom h-100 p-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
-      <div>
-        <p class="texto-laranja fw-semibold mb-1">Primeira compra</p>
-        <h2 class="h4 fw-bold">5% de desconto com o cupom BEMVINDO5</h2>
-        <p class="small text-secondary mb-0">Válido no cartão. Não acumula com o desconto do Pix.</p>
+<div class="row g-4 mb-5">
+  <section class="col-lg-7">
+    <h2 class="titulo-secao mb-3">Mais vendidos</h2>
+    <!-- Ranking: a ordem é a informação, por isso uma lista numerada e não mais cards -->
+    <ol class="ranking painel list-unstyled mb-0">
+      <?php foreach ($mais_vendidos as $posicao => $produto) { ?>
+        <li class="d-flex align-items-center gap-3 p-3 <?= $posicao < 4 ? 'border-bottom' : '' ?>">
+          <span class="posicao"><?= $posicao + 1 ?></span>
+          <img src="assets/img/produtos/<?= escapar($produto['imagem']) ?>" alt="" class="d-none d-sm-block">
+          <div class="flex-grow-1 overflow-hidden">
+            <a href="produto.php?id=<?= $produto['id'] ?>" class="nome-produto">
+              <?= escapar($produto['nome']) ?></a>
+            <span class="small texto-cinza"><?= $produto['vendidos'] ?> vendidos</span>
+          </div>
+          <div class="text-end text-nowrap">
+            <div class="preco fs-5"><?= brl($produto['preco'] * 0.9) ?></div>
+            <span class="small texto-cinza">no Pix</span>
+          </div>
+        </li>
+      <?php } ?>
+    </ol>
+  </section>
+
+  <section class="col-lg-5">
+    <h2 class="titulo-secao mb-3">Marcas na Voltra</h2>
+    <div class="painel p-4">
+      <!-- Só marcas que existem no catálogo; cada uma leva para a busca -->
+      <?php $marcas = ['AMD' => 'AMD', 'Intel' => 'Intel', 'MSI' => 'MSI', 'ASUS' => 'ASUS', 'Gigabyte' => 'Gigabyte',
+                       'Corsair' => 'Corsair', 'Kingston' => 'Kingston', 'Logitech' => 'Logitech', 'HyperX' => 'HyperX',
+                       'LG' => 'UltraGear', 'Samsung' => 'Samsung', 'NZXT' => 'NZXT']; ?>
+      <div class="row row-cols-3 g-3 text-center">
+        <?php foreach ($marcas as $marca => $termo) { ?>
+          <div class="col"><a href="catalogo.php?busca=<?= urlencode($termo) ?>" class="marca-link"><?= $marca ?></a></div>
+        <?php } ?>
       </div>
-      <button type="button" id="copiar-cupom" class="btn btn-dark">Copiar cupom</button>
     </div>
-  </div>
+  </section>
 </div>
 
-<section class="painel p-3 mb-4">
-  <h2 class="h4 fw-bold mb-3">Mais vendidos</h2>
+<section class="mb-4">
+  <div class="d-flex justify-content-between align-items-end mb-3">
+    <h2 class="titulo-secao">Novidades na loja</h2>
+    <a href="catalogo.php" class="small fw-semibold">Ver todos os produtos</a>
+  </div>
   <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3">
-    <?php foreach ($mais_vendidos as $produto) { include 'views/componentes/card_produto.php'; } ?>
+    <?php foreach ($novidades as $produto) { include 'views/componentes/card_produto.php'; } ?>
   </div>
 </section>
-
-<div class="painel row g-0 small">
-  <div class="col-6 col-md-3 p-3"><i class="bi bi-shield-check text-primary"></i> <strong>Garantia de 12 meses</strong><br>Em todos os produtos novos</div>
-  <div class="col-6 col-md-3 p-3"><i class="bi bi-arrow-repeat text-primary"></i> <strong>Troca em até 7 dias</strong><br>Sem complicação</div>
-  <div class="col-6 col-md-3 p-3"><i class="bi bi-shop text-primary"></i> <strong>Loja física em Brasília</strong><br>Retire ou tire dúvidas</div>
-  <div class="col-6 col-md-3 p-3"><i class="bi bi-chat-dots text-primary"></i> <strong>Atendimento humano</strong><br>Pelo WhatsApp e e-mail</div>
-</div>
 
 <?php include 'views/layout/footer.php'; ?>

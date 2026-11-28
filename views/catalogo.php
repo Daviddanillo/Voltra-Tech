@@ -4,9 +4,10 @@
   <a href="index.php">Início</a> › <?= escapar($titulo) ?>
 </nav>
 <h1 class="h2 fw-bold"><?= escapar($titulo) ?>
-  <small class="fs-6 fw-normal text-secondary"><?= count($produtos) ?> produtos encontrados</small></h1>
+  <small id="total-produtos" class="fs-6 fw-normal texto-cinza"><?= count($produtos) ?> produtos encontrados</small></h1>
 
 <div class="row g-3 mt-1">
+  <?php if (!$favoritos) { ?>
   <aside class="col-lg-3">
     <form id="filtros" action="catalogo.php" method="get" class="painel p-3">
       <div class="d-flex justify-content-between mb-3">
@@ -39,9 +40,10 @@
       <button type="submit" class="btn btn-primary w-100">Aplicar filtros</button>
     </form>
   </aside>
+  <?php } ?>
 
-  <section class="col-lg-9">
-    <div class="painel p-2 px-3 mb-3 d-flex justify-content-end align-items-center gap-2">
+  <section class="<?= $favoritos ? 'col-12' : 'col-lg-9' ?>">
+    <div class="painel p-2 px-3 mb-3 d-flex justify-content-end align-items-center gap-2 <?= $favoritos ? 'd-none' : '' ?>">
       <label for="ordem" class="small">Ordenar por</label>
       <!-- form="filtros" liga este select ao formulário da lateral -->
       <select id="ordem" name="ordem" form="filtros" class="form-select w-auto">
@@ -51,6 +53,12 @@
       </select>
     </div>
 
+    <div id="sem-favoritos" class="painel p-5 text-center d-none">
+      <p class="fs-5 mb-2">Você ainda não salvou nenhum produto.</p>
+      <p class="texto-cinza">Toque no coração de um produto para guardá-lo aqui.</p>
+      <a href="catalogo.php" class="btn btn-primary">Ver produtos</a>
+    </div>
+
     <?php if (count($produtos) == 0) { ?>
       <div class="painel p-5 text-center">
         <p class="fs-5 mb-2">Nenhum produto encontrado.</p>
@@ -58,7 +66,7 @@
       </div>
     <?php } ?>
 
-    <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3">
+    <div <?= $favoritos ? 'id="lista-favoritos"' : '' ?> class="row row-cols-2 row-cols-md-3 <?= $favoritos ? 'row-cols-xl-5' : 'row-cols-xl-4' ?> g-3">
       <?php foreach ($produtos as $produto) { include 'views/componentes/card_produto.php'; } ?>
     </div>
   </section>

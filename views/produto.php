@@ -8,8 +8,13 @@
 
 <div class="row g-4 mb-4">
   <div class="col-md-6">
-    <div class="painel p-4 h-100 text-center">
-      <img src="assets/img/produtos/<?= escapar($produto['imagem']) ?>" alt="<?= escapar($produto['nome']) ?>" class="img-grande">
+    <div class="position-relative">
+      <div class="foto-produto foto-produto-grande p-5">
+        <img src="assets/img/produtos/<?= escapar($produto['imagem']) ?>" alt="<?= escapar($produto['nome']) ?>">
+      </div>
+      <button type="button" class="btn-favorito" data-id="<?= $produto['id'] ?>" aria-pressed="false" aria-label="Favoritar <?= escapar($produto['nome']) ?>">
+        <i class="bi bi-heart"></i>
+      </button>
     </div>
   </div>
 
@@ -17,10 +22,10 @@
     <?php if ($pix >= 1000) { ?><span class="badge selo-frete">Frete grátis</span><?php } ?>
     <span class="badge text-bg-light">+<?= $produto['vendidos'] ?> vendidos este mês</span>
     <h1 class="h3 fw-bold mt-2"><?= escapar($produto['nome']) ?></h1>
-    <p class="small text-secondary">Código: <?= $produto['id'] ?></p>
+    <p class="small texto-cinza">Código: <?= $produto['id'] ?></p>
 
     <div class="caixa-preco bg-white mb-3">
-      <p class="small text-secondary mb-0">De <s><?= brl($produto['preco_antigo']) ?></s> por</p>
+      <p class="small texto-cinza mb-0">De <s><?= brl($produto['preco_antigo']) ?></s> por</p>
       <p class="mb-0"><span class="preco fs-2"><?= brl($pix) ?></span> à vista no Pix</p>
       <p class="texto-economia mb-1">Você economiza <?= brl($produto['preco'] - $pix) ?> pagando no Pix (10% de desconto)</p>
       <p class="mb-0">ou <strong><?= brl($produto['preco']) ?></strong> em até <strong>12x de <?= brl($produto['preco'] / 12) ?></strong> sem juros no cartão</p>
@@ -29,7 +34,7 @@
     <?php if ($produto['estoque'] == 0) { ?>
       <p class="text-danger fw-semibold">Produto esgotado</p>
     <?php } elseif ($produto['estoque'] <= 10) { ?>
-      <p class="texto-laranja fw-semibold"><i class="bi bi-exclamation-triangle"></i> Restam só <?= $produto['estoque'] ?> unidades em estoque</p>
+      <p class="texto-destaque fw-semibold"><i class="bi bi-exclamation-triangle"></i> Restam só <?= $produto['estoque'] ?> unidades em estoque</p>
     <?php } else { ?>
       <p class="texto-economia fw-semibold"><i class="bi bi-check-circle"></i> Em estoque</p>
     <?php } ?>
@@ -37,10 +42,10 @@
     <div class="d-flex gap-2 mb-3">
       <label for="quantidade" class="visually-hidden">Quantidade</label>
       <input type="number" id="quantidade" class="form-control w-auto" value="1" min="1" max="<?= $produto['estoque'] ?>">
-      <button type="button" id="comprar-produto" class="btn btn-primary btn-lg flex-grow-1 btn-comprar" <?= $produto['estoque'] == 0 ? 'disabled' : '' ?>
+      <button type="button" id="comprar-produto" class="btn btn-destaque btn-lg flex-grow-1 btn-comprar" <?= $produto['estoque'] == 0 ? 'disabled' : '' ?>
         data-id="<?= $produto['id'] ?>" data-nome="<?= escapar($produto['nome']) ?>" data-preco="<?= $produto['preco'] ?>"
         data-estoque="<?= $produto['estoque'] ?>" data-imagem="<?= escapar($produto['imagem']) ?>">
-        <i class="bi bi-cart"></i> Adicionar ao carrinho
+        <i class="bi bi-cart3"></i> Adicionar ao carrinho
       </button>
     </div>
 
@@ -69,7 +74,7 @@
     <section class="painel p-4 h-100">
       <h2 class="h4 fw-bold">Descrição</h2>
       <p><?= escapar($produto['descricao']) ?></p>
-      <a href="montador.php">Vai montar um PC? Abra no Monte seu PC</a>
+      <a href="montador.php">Vai montar um PC? O Voltra Build confere se esta peça é compatível</a>
     </section>
   </div>
   <div class="col-md-6">

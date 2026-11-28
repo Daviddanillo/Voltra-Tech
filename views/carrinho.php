@@ -81,9 +81,9 @@
       </div>
 
       <?php if ($logado) { ?>
-        <button type="submit" class="btn btn-primary btn-lg w-100">Finalizar compra</button>
+        <button type="submit" class="btn btn-destaque btn-lg w-100">Finalizar compra</button>
       <?php } else { ?>
-        <a href="conta.php?voltar=carrinho" class="btn btn-primary btn-lg w-100">Entrar para finalizar</a>
+        <a href="conta.php?voltar=carrinho" class="btn btn-destaque btn-lg w-100">Entrar para finalizar</a>
         <p class="small text-secondary text-center mt-2 mb-0">Seu carrinho continua salvo.</p>
       <?php } ?>
     </div>

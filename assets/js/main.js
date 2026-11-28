@@ -105,3 +105,52 @@ document.querySelectorAll('.form-excluir').forEach(function (form) {
     }
   });
 });
+
+// Favoritos: a lista de ids fica salva no navegador, como o carrinho
+function lerFavoritos() {
+  return JSON.parse(localStorage.getItem('favoritos')) || [];
+}
+
+function mostrarFavoritos() {
+  const favoritos = lerFavoritos();
+  document.getElementById('favoritos-qtd').textContent = favoritos.length;
+  document.querySelectorAll('.btn-favorito').forEach(function (botao) {
+    const favorito = favoritos.includes(Number(botao.dataset.id));
+    botao.classList.toggle('ativo', favorito);
+    botao.setAttribute('aria-pressed', favorito);
+    botao.innerHTML = favorito ? '<i class="bi bi-heart-fill"></i>' : '<i class="bi bi-heart"></i>';
+  });
+}
+
+document.querySelectorAll('.btn-favorito').forEach(function (botao) {
+  botao.addEventListener('click', function () {
+    const id = Number(botao.dataset.id);
+    let favoritos = lerFavoritos();
+    if (favoritos.includes(id)) {
+      favoritos = favoritos.filter(function (item) {
+        return item != id;
+      });
+    } else {
+      favoritos.push(id);
+    }
+    localStorage.setItem('favoritos', JSON.stringify(favoritos));
+    mostrarFavoritos();
+  });
+});
+
+mostrarFavoritos();
+
+// Página de favoritos: o catálogo traz todos os produtos e aqui ficam só os favoritados
+const listaFavoritos = document.getElementById('lista-favoritos');
+if (listaFavoritos) {
+  const favoritos = lerFavoritos();
+  listaFavoritos.querySelectorAll('.btn-favorito').forEach(function (botao) {
+    if (!favoritos.includes(Number(botao.dataset.id))) {
+      botao.closest('.col').remove();
+    }
+  });
+  document.getElementById('total-produtos').textContent = favoritos.length == 1 ? '1 produto salvo' : favoritos.length + ' produtos salvos';
+  if (favoritos.length == 0) {
+    document.getElementById('sem-favoritos').classList.remove('d-none');
+  }
+}

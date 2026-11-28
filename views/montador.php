@@ -3,8 +3,8 @@
 <nav aria-label="Caminho" class="small mb-2"><a href="index.php">Início</a> › Voltra Build</nav>
 <div class="d-flex flex-wrap justify-content-between align-items-end mb-3">
   <div>
-    <h1 class="h2 fw-bold mb-0"><i class="bi bi-lightning-charge-fill text-primary"></i> Voltra Build <span class="fw-normal text-secondary fs-4">· Monte seu PC</span></h1>
-    <p class="text-secondary mb-0">Escolha uma peça de cada etapa. A gente confere a compatibilidade para você.</p>
+    <h1 class="h2 fw-bold mb-0"><i class="bi bi-lightning-charge-fill texto-destaque"></i> Voltra Build</h1>
+    <p class="text-secondary mb-0">Escolha uma peça de cada etapa. O Voltra Build confere o soquete e a fonte enquanto você monta.</p>
   </div>
   <a href="montador.php">Recomeçar montagem</a>
 </div>
@@ -52,8 +52,8 @@
       <p class="preco fs-2 mb-0" id="total-montagem">R$ 0,00</p>
       <p class="small text-secondary" id="parcelas-montagem"></p>
 
-      <button type="button" id="adicionar-montagem" class="btn btn-primary btn-lg w-100" disabled>Adicionar montagem ao carrinho</button>
-      <p id="falta-montagem" class="small texto-laranja text-center mt-2 mb-0"></p>
+      <button type="button" id="adicionar-montagem" class="btn btn-destaque btn-lg w-100" disabled>Adicionar montagem ao carrinho</button>
+      <p id="falta-montagem" class="small texto-destaque text-center mt-2 mb-0"></p>
     </div>
   </aside>
 </div>

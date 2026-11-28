@@ -12,12 +12,16 @@ class CatalogoController extends Base {
         $preco_min = empty($_GET['preco_min']) ? 0 : (float) $_GET['preco_min'];
         $preco_max = empty($_GET['preco_max']) ? 999999 : (float) $_GET['preco_max'];
         $ordem = $_GET['ordem'] ?? 'vendidos';
+        // Favoritos ficam no navegador: aqui vem o catálogo inteiro e o main.js mostra só os salvos
+        $favoritos = isset($_GET['favoritos']);
 
         $categoria_id = $categoria ? $categoria['id'] : null;
         $produtos = $produtoModel->filtrar($categoria_id, $busca, $preco_min, $preco_max, $ordem);
         $categorias = $categoriaModel->listar();
 
-        if ($categoria) {
+        if ($favoritos) {
+            $titulo = 'Meus favoritos';
+        } elseif ($categoria) {
             $titulo = $categoria['nome'];
         } elseif ($busca != '') {
             $titulo = 'Resultados para "' . $busca . '"';

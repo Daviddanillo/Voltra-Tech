@@ -19,6 +19,8 @@ Projeto final de Desenvolvimento Web – CEUB – Grupo 3: Ádan Couto, David Da
 
 Para testar como cliente, crie uma conta na página **Entrar ou cadastre-se**.
 
+O carrinho e os favoritos (coração nos produtos) ficam salvos no navegador, com `localStorage`. Os favoritos aparecem em `catalogo.php?favoritos=1`, pelo coração do cabeçalho.
+
 ## Arquitetura: MVC com classes
 Cada pedido segue o caminho **página → controller → model → view**:
 - **Páginas** (`index.php`, `catalogo.php`, `produto.php`... na raiz): só criam o controller e chamam a ação.
