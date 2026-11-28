@@ -1,11 +1,5 @@
 <?php
-class Pedido {
-    private $pdo;
-
-    public function __construct($pdo) {
-        $this->pdo = $pdo;
-    }
-
+class Pedido extends Base {
     // Mesma tabela do carrinho.js. Aqui ela vale de verdade, porque o navegador pode ser alterado.
     public function calcularFrete($regiao, $subtotal) {
         $fretes = ['Distrito Federal' => 15, 'Centro-Oeste' => 25, 'Sudeste e Sul' => 35, 'Norte e Nordeste' => 45];

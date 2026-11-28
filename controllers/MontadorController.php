@@ -1,13 +1,7 @@
 <?php
 require_once 'models/Produto.php';
 
-class MontadorController {
-    private $pdo;
-
-    public function __construct($pdo) {
-        $this->pdo = $pdo;
-    }
-
+class MontadorController extends Base {
     public function index() {
         $produtoModel = new Produto($this->pdo);
 
@@ -27,7 +21,7 @@ class MontadorController {
             $opcoes[$slug] = $produtoModel->listarPorCategoria($slug);
         }
 
-        $titulo = 'Monte seu PC';
+        $titulo = 'Voltra Build: monte seu PC';
         $script_pagina = 'montador.js';
         require 'views/montador.php';
     }

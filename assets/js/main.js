@@ -1,9 +1,4 @@
-const tabelaFrete = {
-  'Distrito Federal': 15,
-  'Centro-Oeste': 25,
-  'Sudeste e Sul': 35,
-  'Norte e Nordeste': 45
-};
+const tabelaFrete = { 'Distrito Federal': 15, 'Centro-Oeste': 25, 'Sudeste e Sul': 35, 'Norte e Nordeste': 45 };
 
 function formatarDinheiro(valor) {
   return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -28,8 +23,10 @@ function atualizarContador() {
   const minutos = Math.floor((segundosRestantes % 3600) / 60);
   const segundos = segundosRestantes % 60;
 
-  document.getElementById('contador').textContent =
-    String(horas).padStart(2, '0') + ':' + String(minutos).padStart(2, '0') + ':' + String(segundos).padStart(2, '0');
+  // Cada número ganha um zero à esquerda (7 vira "07") e eles são unidos com ":"
+  document.getElementById('contador').textContent = [horas, minutos, segundos].map(function (numero) {
+    return String(numero).padStart(2, '0');
+  }).join(':');
 }
 
 if (document.getElementById('contador')) {

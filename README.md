@@ -25,7 +25,7 @@ Cada pedido segue o caminho **página → controller → model → view**:
 - **Controllers** (`controllers/`): classes que recebem o pedido, usam os models e escolhem a view.
 - **Models** (`models/`): classes com as consultas SQL (prepared statements).
 - **Views** (`views/`): o HTML. `views/layout/` tem o cabeçalho e o rodapé; `views/componentes/` tem o card de produto.
-- `includes/`: configuração, conexão com o banco e funções de apoio.
+- `includes/`: configuração, conexão com o banco, funções de apoio e a classe `Base`, que models e controllers herdam para receber a conexão.
 - `assets/`: CSS, JavaScript e imagens.
 - `sql/`: criação do banco (`schema.sql`) e dados iniciais (`seed.sql`).
 
@@ -38,5 +38,5 @@ Para buscar fotos de produtos novos: coloque a chave em `$serpapi_chave` no `inc
 ```
 php sql/importar_produtos.php
 ```
-O script só busca foto para produtos que ainda usam a ilustração padrão, roda só pelo terminal (nunca pelo navegador)
+O script pula os produtos que já têm foto, roda só pelo terminal (nunca pelo navegador)
 e o site nunca chama a API ao abrir uma página. Uma foto também pode ser trocada pelo painel admin.

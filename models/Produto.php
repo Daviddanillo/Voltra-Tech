@@ -1,11 +1,5 @@
 <?php
-class Produto {
-    private $pdo;
-
-    public function __construct($pdo) {
-        $this->pdo = $pdo;
-    }
-
+class Produto extends Base {
     public function listarMaisVendidos($limite) {
         $sql = $this->pdo->prepare('SELECT * FROM produtos ORDER BY vendidos DESC LIMIT ?');
         $sql->bindValue(1, $limite, PDO::PARAM_INT);
@@ -17,7 +11,6 @@ class Produto {
         return $this->pdo->query('SELECT * FROM produtos WHERE em_oferta = 1 ORDER BY vendidos DESC')->fetchAll();
     }
 
-    // Traz junto o nome da categoria, usado no caminho do topo da página
     public function buscar($id) {
         $sql = $this->pdo->prepare('SELECT p.*, c.nome AS categoria, c.slug
                                     FROM produtos p JOIN categorias c ON c.id = p.categoria_id
@@ -46,13 +39,9 @@ class Produto {
             $valores[] = '%' . $busca . '%';
         }
 
-        if ($ordem == 'menor') {
-            $sql .= ' ORDER BY preco ASC';
-        } elseif ($ordem == 'maior') {
-            $sql .= ' ORDER BY preco DESC';
-        } else {
-            $sql .= ' ORDER BY vendidos DESC';
-        }
+        // Só estas ordens são aceitas; qualquer outro valor vira "mais vendidos"
+        $ordens = ['menor' => 'preco ASC', 'maior' => 'preco DESC'];
+        $sql .= ' ORDER BY ' . ($ordens[$ordem] ?? 'vendidos DESC');
 
         $consulta = $this->pdo->prepare($sql);
         $consulta->execute($valores);

@@ -36,15 +36,10 @@ function adicionarAoCarrinho(botao, quantidade) {
     return item.id == botao.dataset.id;
   });
 
+  // Produto novo no carrinho: os dados vêm dos atributos data-* do botão
   if (!item) {
-    item = {
-      id: Number(botao.dataset.id),
-      nome: botao.dataset.nome,
-      preco: Number(botao.dataset.preco),
-      estoque: Number(botao.dataset.estoque),
-      imagem: botao.dataset.imagem,
-      quantidade: 0
-    };
+    item = { id: Number(botao.dataset.id), nome: botao.dataset.nome, preco: Number(botao.dataset.preco),
+             estoque: Number(botao.dataset.estoque), imagem: botao.dataset.imagem, quantidade: 0 };
     carrinho.push(item);
   }
 
@@ -187,15 +182,13 @@ function aplicarCupom() {
   const codigo = document.getElementById('cupom').value.trim().toUpperCase();
   const pagamento = document.querySelector('input[name="pagamento"]:checked').value;
   const mensagem = document.getElementById('mensagem-cupom');
+  cupomAplicado = codigo == 'BEMVINDO5' && pagamento != 'pix';
 
   if (codigo != 'BEMVINDO5') {
-    cupomAplicado = false;
     mensagem.textContent = 'Cupom inválido.';
   } else if (pagamento == 'pix') {
-    cupomAplicado = false;
     mensagem.textContent = 'O cupom vale só no cartão, porque o Pix já tem 10% de desconto.';
   } else {
-    cupomAplicado = true;
     mensagem.textContent = 'Cupom aplicado: 5% de desconto.';
   }
   atualizarResumo();

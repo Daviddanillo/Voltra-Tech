@@ -2,21 +2,12 @@
 require_once 'models/Produto.php';
 require_once 'models/Categoria.php';
 
-class CatalogoController {
-    private $pdo;
-
-    public function __construct($pdo) {
-        $this->pdo = $pdo;
-    }
-
+class CatalogoController extends Base {
     public function index() {
         $produtoModel = new Produto($this->pdo);
         $categoriaModel = new Categoria($this->pdo);
 
-        $categoria = null;
-        if (!empty($_GET['categoria'])) {
-            $categoria = $categoriaModel->buscarPorSlug($_GET['categoria']);
-        }
+        $categoria = $categoriaModel->buscarPorSlug($_GET['categoria'] ?? '');
         $busca = trim($_GET['busca'] ?? '');
         $preco_min = empty($_GET['preco_min']) ? 0 : (float) $_GET['preco_min'];
         $preco_max = empty($_GET['preco_max']) ? 999999 : (float) $_GET['preco_max'];

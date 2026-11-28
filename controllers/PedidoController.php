@@ -2,13 +2,7 @@
 require_once 'models/Produto.php';
 require_once 'models/Pedido.php';
 
-class PedidoController {
-    private $pdo;
-
-    public function __construct($pdo) {
-        $this->pdo = $pdo;
-    }
-
+class PedidoController extends Base {
     // Refaz todas as contas com os preços do banco: o total que veio do navegador não é usado
     public function finalizar() {
         exigir_login();

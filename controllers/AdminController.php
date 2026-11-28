@@ -2,13 +2,11 @@
 require_once 'models/Produto.php';
 require_once 'models/Categoria.php';
 
-class AdminController {
-    private $pdo;
-
+class AdminController extends Base {
     // Barra quem não é admin antes de qualquer ação
     public function __construct($pdo) {
         exigir_admin();
-        $this->pdo = $pdo;
+        parent::__construct($pdo);
     }
 
     public function index() {
@@ -22,12 +20,8 @@ class AdminController {
         $nomes_categoria = array_column($categorias, 'nome', 'id');
         $resumo = $produtoModel->contarResumo();
 
-        $editando = [];
-        if (isset($_GET['editar'])) {
-            $editando = $produtoModel->buscar((int) $_GET['editar']) ?: [];
-        }
+        $editando = $produtoModel->buscar((int) ($_GET['editar'] ?? 0)) ?: [];
 
-        // Mensagem deixada pela última ação, mostrada uma vez só
         $mensagem = $_SESSION['admin_mensagem'] ?? '';
         $erro = $_SESSION['admin_erro'] ?? '';
         unset($_SESSION['admin_mensagem'], $_SESSION['admin_erro']);

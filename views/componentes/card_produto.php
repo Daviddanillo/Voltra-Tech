@@ -14,10 +14,7 @@ $link = 'produto.php?id=' . $produto['id'];
       <a href="<?= $link ?>" class="text-center mb-3">
         <img src="assets/img/produtos/<?= escapar($produto['imagem']) ?>" alt="<?= escapar($produto['nome']) ?>" class="img-produto">
       </a>
-      <a href="<?= $link ?>" class="nome-produto"><?= escapar($produto['nome']) ?></a>
-      <div class="estrelas small my-1" aria-label="5 estrelas">
-        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-      </div>
+      <a href="<?= $link ?>" class="nome-produto mb-2"><?= escapar($produto['nome']) ?></a>
       <s class="small text-secondary"><?= brl($produto['preco_antigo']) ?></s>
       <div class="preco"><?= brl($pix) ?></div>
       <div class="small">à vista no Pix · <span class="texto-economia">economize <?= brl($produto['preco'] - $pix) ?></span></div>

@@ -1,13 +1,7 @@
 <?php
 require_once 'models/Usuario.php';
 
-class ContaController {
-    private $pdo;
-
-    public function __construct($pdo) {
-        $this->pdo = $pdo;
-    }
-
+class ContaController extends Base {
     public function index($erro_login = '', $erro_cadastro = '') {
         $titulo = 'Entrar ou cadastrar';
         $voltar = $_GET['voltar'] ?? $_POST['voltar'] ?? '';
@@ -61,11 +55,6 @@ class ContaController {
         $_SESSION['usuario_id'] = $id;
         $_SESSION['usuario_nome'] = $nome;
         $_SESSION['usuario_tipo'] = $tipo;
-
-        if ($_POST['voltar'] == 'carrinho') {
-            header('Location: carrinho.php');
-        } else {
-            header('Location: index.php');
-        }
+        header('Location: ' . ($_POST['voltar'] == 'carrinho' ? 'carrinho.php' : 'index.php'));
     }
 }

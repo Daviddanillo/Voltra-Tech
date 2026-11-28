@@ -29,7 +29,7 @@
   </div>
 </footer>
 
-<a href="https://wa.me/5561999999999" class="btn-whatsapp" target="_blank" aria-label="Falar no WhatsApp">
+<a href="https://wa.me/5561999999999" class="btn-whatsapp position-fixed bottom-0 end-0 m-3 rounded-circle d-flex align-items-center justify-content-center fs-2 text-white" target="_blank" aria-label="Falar no WhatsApp">
   <i class="bi bi-whatsapp"></i>
 </a>
 

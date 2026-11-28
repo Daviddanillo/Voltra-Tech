@@ -1,9 +1,9 @@
 <?php include 'views/layout/header.php'; ?>
 
-<nav aria-label="Caminho" class="small mb-2"><a href="index.php">Início</a> › Monte seu PC</nav>
+<nav aria-label="Caminho" class="small mb-2"><a href="index.php">Início</a> › Voltra Build</nav>
 <div class="d-flex flex-wrap justify-content-between align-items-end mb-3">
   <div>
-    <h1 class="h2 fw-bold mb-0">Monte seu PC</h1>
+    <h1 class="h2 fw-bold mb-0"><i class="bi bi-lightning-charge-fill text-primary"></i> Voltra Build <span class="fw-normal text-secondary fs-4">· Monte seu PC</span></h1>
     <p class="text-secondary mb-0">Escolha uma peça de cada etapa. A gente confere a compatibilidade para você.</p>
   </div>
   <a href="montador.php">Recomeçar montagem</a>
