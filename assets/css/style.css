@@ -62,3 +62,5 @@ body { font-family: 'Figtree', sans-serif; background: var(--fundo); color: var(
 
 .rodape { background: var(--escuro); color: #D1D5DB; }
 .btn-whatsapp { width: 56px; height: 56px; background: #25D366; }
+.foto-serp img { aspect-ratio: 1; object-fit: contain; background: #fff; cursor: pointer; }
+.foto-serp input:checked + img { outline: 3px solid var(--laranja); }

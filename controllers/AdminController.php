@@ -1,6 +1,7 @@
 <?php
 require_once 'models/Produto.php';
 require_once 'models/Categoria.php';
+require_once 'models/SerpApi.php';
 
 class AdminController extends Base {
     // Barra quem não é admin antes de qualquer ação
@@ -9,7 +10,8 @@ class AdminController extends Base {
         parent::__construct($pdo);
     }
 
-    public function index() {
+    // $fotos e $precos só vêm preenchidos depois do botão "Buscar na SerpApi"
+    public function index($editando = null, $fotos = [], $precos = []) {
         $produtoModel = new Produto($this->pdo);
         $categoriaModel = new Categoria($this->pdo);
 
@@ -20,7 +22,7 @@ class AdminController extends Base {
         $nomes_categoria = array_column($categorias, 'nome', 'id');
         $resumo = $produtoModel->contarResumo();
 
-        $editando = $produtoModel->buscar((int) ($_GET['editar'] ?? 0)) ?: [];
+        $editando = $editando ?? ($produtoModel->buscar((int) ($_GET['editar'] ?? 0)) ?: []);
 
         $mensagem = $_SESSION['admin_mensagem'] ?? '';
         $erro = $_SESSION['admin_erro'] ?? '';
@@ -28,6 +30,19 @@ class AdminController extends Base {
 
         $titulo = 'Painel de produtos';
         require 'views/admin.php';
+    }
+
+    // Mostra o formulário de novo, com o que já foi digitado, mais as fotos e os preços achados
+    public function buscar() {
+        $serp = new SerpApi();
+        $nome = trim($_POST['nome']);
+        $fotos = $nome ? array_slice($serp->fotos($nome), 0, 6) : [];
+        $precos = $nome ? $serp->precos($nome) : [];
+
+        // O servidor guarda as fotos: ao salvar, só aceita uma destas, nunca um endereço vindo do navegador
+        $_SESSION['fotos_serp'] = $fotos;
+        $_SESSION['admin_erro'] = $serp->erro ?: ($fotos || $precos ? '' : 'Nada encontrado. Tente um nome mais curto, só marca e modelo.');
+        $this->index($_POST + ['imagem' => $_POST['imagem_atual']], $fotos, $precos);
     }
 
     public function salvar() {
@@ -38,13 +53,16 @@ class AdminController extends Base {
 
         if (!empty($_FILES['imagem']['name'])) {
             $imagem = $this->salvarImagem($_FILES['imagem']);
+        } elseif (isset($_POST['foto_serp'])) {
+            $foto = $_SESSION['fotos_serp'][(int) $_POST['foto_serp']] ?? [];
+            $imagem = (new SerpApi())->baixarFoto($foto, uniqid('produto-'));
         }
 
         if (trim($_POST['nome']) == '' || $preco <= 0 || $preco_antigo < $preco) {
             $this->voltar('', 'Preencha o nome e um preço válido. O preço antigo não pode ser menor que o atual.');
         }
         if (!$imagem) {
-            $this->voltar('', 'Envie uma imagem JPG, PNG ou WEBP com até 200 KB.');
+            $this->voltar('', 'Envie uma imagem JPG, PNG ou WEBP com até 200 KB, ou escolha outra foto da busca.');
         }
 
         // Campos vazios viram NULL: soquete só existe em CPU e placa-mãe, potência só em fonte

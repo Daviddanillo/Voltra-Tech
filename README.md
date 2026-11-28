@@ -34,9 +34,9 @@ As fotos foram buscadas no Google Imagens pela [SerpApi](https://serpapi.com), d
 das lojas Pichau, KaBuM! e Terabyte e ao site do fabricante. O `seed.sql` já aponta para as imagens em
 `assets/img/produtos/`, então **não é preciso chave para instalar**.
 
-Para buscar fotos de produtos novos: coloque a chave em `$serpapi_chave` no `includes/config.php` e rode no terminal:
-```
-php sql/importar_produtos.php
-```
-O script pula os produtos que já têm foto, roda só pelo terminal (nunca pelo navegador)
-e o site nunca chama a API ao abrir uma página. Uma foto também pode ser trocada pelo painel admin.
+Com a chave em `$serpapi_chave` no `includes/config.php`, dá para usar a API de dois jeitos:
+- **Painel admin:** o botão **SerpApi**, ao lado do nome do produto, mostra 6 fotos e os 3 menores preços de mercado (Google Shopping). Clique na foto escolhida e salve.
+- **Terminal:** `php sql/importar_produtos.php` baixa a foto de todos os produtos que ainda não têm uma.
+
+Toda a lógica fica na classe `models/SerpApi.php`. A API só é chamada pelo admin ou pelo terminal, nunca quando um visitante abre uma página.
+Cada resposta é guardada em `cache/`, então repetir a mesma busca não gasta requisição do plano.

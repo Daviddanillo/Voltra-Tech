@@ -1,2 +1,5 @@
 # Credenciais do banco (use includes/config.exemplo.php como modelo)
 includes/config.php
+
+# Respostas da SerpApi guardadas para não gastar requisição de novo
+cache/*.json

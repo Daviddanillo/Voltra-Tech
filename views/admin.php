@@ -71,23 +71,46 @@
   </section>
 
   <aside class="col-xl-4">
-    <form id="formulario" method="post" action="admin.php" enctype="multipart/form-data" class="painel p-3">
+    <form id="formulario" method="post" action="admin.php#formulario" enctype="multipart/form-data" class="painel p-3">
       <div class="d-flex justify-content-between">
-        <h2 class="h5 fw-bold"><?= $editando ? 'Editar produto' : 'Novo produto' ?></h2>
-        <?php if ($editando) { ?><a href="admin.php" aria-label="Cancelar edição"><i class="bi bi-x-lg"></i></a><?php } ?>
+        <h2 class="h5 fw-bold"><?= !empty($editando['id']) ? 'Editar produto' : 'Novo produto' ?></h2>
+        <?php if (!empty($editando['id'])) { ?><a href="admin.php" aria-label="Cancelar edição"><i class="bi bi-x-lg"></i></a><?php } ?>
       </div>
-      <input type="hidden" name="acao" value="salvar">
       <input type="hidden" name="id" value="<?= $editando['id'] ?? 0 ?>">
       <input type="hidden" name="imagem_atual" value="<?= escapar($editando['imagem'] ?? '') ?>">
 
-      <?php if ($editando) { ?>
+      <?php if (!empty($editando['imagem'])) { ?>
         <img src="assets/img/produtos/<?= escapar($editando['imagem']) ?>" alt="Imagem atual" class="img-carrinho mb-2">
       <?php } ?>
-      <label for="imagem" class="form-label"><?= $editando ? 'Trocar imagem' : 'Imagem' ?></label>
+      <label for="imagem" class="form-label"><?= !empty($editando['imagem']) ? 'Trocar imagem' : 'Imagem' ?></label>
       <input type="file" id="imagem" name="imagem" class="form-control mb-2" accept=".jpg,.jpeg,.png,.webp">
 
       <label for="nome-produto" class="form-label">Nome do produto</label>
-      <input type="text" id="nome-produto" name="nome" class="form-control mb-2" value="<?= escapar($editando['nome'] ?? '') ?>" required>
+      <div class="input-group mb-2">
+        <input type="text" id="nome-produto" name="nome" class="form-control" value="<?= escapar($editando['nome'] ?? '') ?>" required>
+        <button type="submit" name="acao" value="buscar" class="btn btn-outline-primary" formnovalidate><i class="bi bi-search"></i> SerpApi</button>
+      </div>
+      <p class="small text-secondary">O botão busca fotos e preços de mercado pelo nome.</p>
+
+      <?php if ($fotos) { ?>
+        <p class="form-label mb-1">Escolha uma foto</p>
+        <div class="row g-2 mb-2">
+          <?php foreach ($fotos as $i => $foto) { ?>
+            <label class="col-4 foto-serp">
+              <input type="radio" name="foto_serp" value="<?= $i ?>" class="visually-hidden">
+              <img src="<?= escapar($foto['thumbnail']) ?>" alt="Foto <?= $i + 1 ?>, de <?= escapar($foto['source']) ?>" class="w-100 rounded border">
+            </label>
+          <?php } ?>
+        </div>
+      <?php } ?>
+      <?php if ($precos) { ?>
+        <p class="form-label mb-1">Menores preços no mercado</p>
+        <ul class="small mb-3">
+          <?php foreach ($precos as $oferta) { ?>
+            <li><strong><?= brl($oferta['extracted_price']) ?></strong> na <?= escapar($oferta['source']) ?></li>
+          <?php } ?>
+        </ul>
+      <?php } ?>
 
       <label for="categoria_id" class="form-label">Categoria</label>
       <select id="categoria_id" name="categoria_id" class="form-select mb-2">
@@ -126,7 +149,7 @@
       <label for="descricao" class="form-label">Descrição</label>
       <textarea id="descricao" name="descricao" class="form-control mb-3" rows="3"><?= escapar($editando['descricao'] ?? '') ?></textarea>
 
-      <button type="submit" class="btn btn-primary w-100"><?= $editando ? 'Salvar alterações' : 'Cadastrar produto' ?></button>
+      <button type="submit" name="acao" value="salvar" class="btn btn-primary w-100"><?= !empty($editando['id']) ? 'Salvar alterações' : 'Cadastrar produto' ?></button>
     </form>
   </aside>
 </div>
