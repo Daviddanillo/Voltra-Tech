@@ -1,9 +1,13 @@
--- Dados iniciais: admin de teste, 8 categorias e 50 produtos
+-- Dados iniciais: admin e cliente de teste, 8 categorias, 50 produtos e 3 pedidos
 USE voltra_tech;
 
 -- Admin de teste: admin@voltra.test / voltra2026
 INSERT INTO usuarios (nome, email, telefone, senha_hash, tipo) VALUES
 ('Administrador', 'admin@voltra.test', '(61) 99999-0000', '$2y$10$kz/Y3peeerZ0MyGXEKhUj.lmXgBuB2aqK.htOudP3yzrmRHiQYAaK', 'admin');
+
+-- Cliente de teste: cliente@voltra.test / voltra2026 (mesmo hash do admin)
+INSERT INTO usuarios (nome, email, telefone, senha_hash, tipo) VALUES
+('Cliente Teste', 'cliente@voltra.test', '(61) 98888-0000', '$2y$10$kz/Y3peeerZ0MyGXEKhUj.lmXgBuB2aqK.htOudP3yzrmRHiQYAaK', 'cliente');
 
 INSERT INTO categorias (id, nome, slug) VALUES
 (1, 'Placas de vídeo', 'placas-de-video'),
@@ -75,3 +79,19 @@ INSERT INTO produtos (categoria_id, nome, descricao, preco, preco_antigo, estoqu
 (8, 'Mousepad Gamer Logitech G840 XL 90x40cm', 'Cabe o teclado e o mouse com folga.', 79.00, 119.00, 40, 'produto-48.jpg', NULL, NULL, NULL, 0, 300),
 (8, 'Webcam Logitech C920 Full HD 1080p', 'Para chamadas e lives com boa imagem.', 399.00, 549.00, 12, 'produto-49.jpg', NULL, NULL, NULL, 0, 110),
 (8, 'Microfone HyperX SoloCast USB Branco', 'Microfone USB para lives e reuniões.', 299.00, 399.00, 10, 'produto-50.jpg', NULL, NULL, NULL, 0, 90);
+
+-- 3 pedidos do cliente de teste (usuario_id 2). Os totais seguem as regras da loja:
+-- 1) cartão, primeira compra com BEMVINDO5: 1498,00 - 5% (74,90) + frete grátis (acima de R$ 1.000) = 1423,10
+-- 2) Pix: 1849,00 - 10% (184,90) + frete grátis = 1664,10
+-- 3) cartão sem cupom: 208,00 + frete Centro-Oeste 25,00 = 233,00
+INSERT INTO pedidos (id, usuario_id, regiao, frete, cupom, forma_pagamento, parcelas, total, status, criado_em) VALUES
+(1, 2, 'Distrito Federal', 0.00, 'BEMVINDO5', 'cartao', 10, 1423.10, 'Entregue', '2026-10-05 14:20:00'),
+(2, 2, 'Sudeste e Sul', 0.00, NULL, 'pix', 1, 1664.10, 'Enviado', '2026-11-18 10:05:00'),
+(3, 2, 'Centro-Oeste', 25.00, NULL, 'cartao', 3, 233.00, 'Recebido', '2026-11-28 19:40:00');
+
+INSERT INTO pedido_itens (pedido_id, produto_id, quantidade, preco_unitario) VALUES
+(1, 8, 1, 699.00),
+(1, 14, 1, 799.00),
+(2, 1, 1, 1849.00),
+(3, 46, 1, 129.00),
+(3, 48, 1, 79.00);

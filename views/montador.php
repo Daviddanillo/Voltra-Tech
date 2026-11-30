@@ -1,9 +1,14 @@
 <?php include 'views/layout/header.php'; ?>
 
-<nav aria-label="Caminho" class="small mb-2"><a href="index.php">Início</a> › Voltra Build</nav>
+<nav aria-label="Caminho">
+  <ol class="breadcrumb small mb-2">
+    <li class="breadcrumb-item"><a href="index.php">Início</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Voltra Build</li>
+  </ol>
+</nav>
 <div class="d-flex flex-wrap justify-content-between align-items-end mb-3">
   <div>
-    <h1 class="h2 fw-bold mb-0"><i class="bi bi-lightning-charge-fill texto-destaque"></i> Voltra Build</h1>
+    <h1 class="h2 fw-bold mb-0">Voltra Build</h1>
     <p class="text-secondary mb-0">Escolha uma peça de cada etapa. O Voltra Build confere o soquete e a fonte enquanto você monta.</p>
   </div>
   <a href="montador.php">Recomeçar montagem</a>
@@ -25,7 +30,7 @@
               data-estoque="<?= $produto['estoque'] ?>" data-imagem="<?= escapar($produto['imagem']) ?>"
               data-soquete="<?= escapar($produto['soquete'] ?? '') ?>" data-consumo="<?= $produto['consumo_w'] ?>"
               data-potencia="<?= $produto['potencia_w'] ?>">
-              <?= escapar($produto['nome']) ?> · <?= brl($produto['preco'] * 0.9) ?> no Pix
+              <?= escapar($produto['nome']) ?>, <?= brl($produto['preco'] * 0.9) ?> no Pix
             </option>
           <?php } ?>
         </select>
@@ -38,7 +43,7 @@
       <h2 class="h5 fw-bold">Sua montagem</h2>
       <table class="table table-sm small mb-3"><tbody id="lista-montagem"></tbody></table>
 
-      <div class="bg-light rounded p-3 mb-3">
+      <div class="border-top pt-3 mb-3">
         <div class="d-flex justify-content-between small">
           <span>Consumo estimado</span><strong id="texto-consumo">0 W</strong>
         </div>

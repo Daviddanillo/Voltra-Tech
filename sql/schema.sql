@@ -47,6 +47,8 @@ CREATE TABLE pedidos (
   forma_pagamento ENUM('pix', 'cartao') NOT NULL,
   parcelas INT NOT NULL DEFAULT 1,
   total DECIMAL(10,2) NOT NULL,
+  -- todo pedido nasce Recebido; só o administrador muda o status
+  status ENUM('Recebido', 'Pago', 'Enviado', 'Entregue') NOT NULL DEFAULT 'Recebido',
   criado_em DATETIME DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
 );

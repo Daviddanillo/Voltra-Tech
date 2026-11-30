@@ -1,15 +1,17 @@
 <?php include 'views/layout/header.php'; ?>
 
-<nav aria-label="Caminho" class="small mb-3">
-  <a href="index.php">Início</a> ›
-  <a href="catalogo.php?categoria=<?= escapar($produto['slug']) ?>"><?= escapar($produto['categoria']) ?></a> ›
-  <?= escapar($produto['nome']) ?>
+<nav aria-label="Caminho">
+  <ol class="breadcrumb small mb-3">
+    <li class="breadcrumb-item"><a href="index.php">Início</a></li>
+    <li class="breadcrumb-item"><a href="catalogo.php?categoria=<?= escapar($produto['slug']) ?>"><?= escapar($produto['categoria']) ?></a></li>
+    <li class="breadcrumb-item active" aria-current="page"><?= escapar($produto['nome']) ?></li>
+  </ol>
 </nav>
 
 <div class="row g-4 mb-4">
   <div class="col-md-6">
     <div class="position-relative">
-      <div class="foto-produto foto-produto-grande p-5">
+      <div class="foto-produto p-5">
         <img src="assets/img/produtos/<?= escapar($produto['imagem']) ?>" alt="<?= escapar($produto['nome']) ?>">
       </div>
       <button type="button" class="btn-favorito" data-id="<?= $produto['id'] ?>" aria-pressed="false" aria-label="Favoritar <?= escapar($produto['nome']) ?>">
@@ -20,8 +22,8 @@
 
   <div class="col-md-6">
     <?php if ($pix >= 1000) { ?><span class="badge selo-frete">Frete grátis</span><?php } ?>
-    <span class="badge text-bg-light">+<?= $produto['vendidos'] ?> vendidos este mês</span>
-    <h1 class="h3 fw-bold mt-2"><?= escapar($produto['nome']) ?></h1>
+    <span class="badge text-bg-light"><?= $produto['vendidos'] ?> vendidos</span>
+    <h1 class="h2 fw-bold mt-2"><?= escapar($produto['nome']) ?></h1>
     <p class="small texto-cinza">Código: <?= $produto['id'] ?></p>
 
     <div class="caixa-preco bg-white mb-3">
@@ -61,25 +63,21 @@
       <p id="resultado-frete" class="small mt-2 mb-0">Compras acima de R$ 1.000 têm frete grátis para todo o Brasil.</p>
     </div>
 
-    <p class="small text-secondary">
-      <i class="bi bi-shield-check"></i> Garantia de 12 meses ·
-      <i class="bi bi-arrow-repeat"></i> Troca em até 7 dias ·
-      <i class="bi bi-box-seam"></i> Vendido e entregue por Voltra Tech
-    </p>
+    <p class="small text-secondary">Garantia de 12 meses e troca em até 7 dias. Vendido e entregue pela Voltra Tech.</p>
   </div>
 </div>
 
 <div class="row g-4 mb-4">
   <div class="col-md-6">
     <section class="painel p-4 h-100">
-      <h2 class="h4 fw-bold">Descrição</h2>
+      <h2 class="h5 fw-bold">Descrição</h2>
       <p><?= escapar($produto['descricao']) ?></p>
       <a href="montador.php">Vai montar um PC? O Voltra Build confere se esta peça é compatível</a>
     </section>
   </div>
   <div class="col-md-6">
     <section class="painel p-4 h-100">
-      <h2 class="h4 fw-bold">Especificações técnicas</h2>
+      <h2 class="h5 fw-bold">Especificações técnicas</h2>
       <table class="table mb-0">
         <tr><th>Departamento</th><td><?= escapar($produto['categoria']) ?></td></tr>
         <?php if ($produto['soquete']) { ?><tr><th>Soquete</th><td><?= escapar($produto['soquete']) ?></td></tr><?php } ?>
@@ -94,7 +92,7 @@
 
 <?php if (count($relacionados) > 0) { ?>
   <section>
-    <h2 class="h4 fw-bold mb-3">Veja também</h2>
+    <h2 class="titulo-secao mb-3">Veja também</h2>
     <div class="row row-cols-2 row-cols-lg-4 g-3">
       <?php foreach ($relacionados as $produto) { include 'views/componentes/card_produto.php'; } ?>
     </div>

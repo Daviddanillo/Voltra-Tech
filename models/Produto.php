@@ -93,11 +93,11 @@ class Produto extends Base {
         $sql->execute($dados);
     }
 
-    // Produto que já está em algum pedido não pode sumir, senão o histórico quebra
     public function trocarImagem($id, $imagem) {
         $this->pdo->prepare('UPDATE produtos SET imagem = ? WHERE id = ?')->execute([$imagem, $id]);
     }
 
+    // Produto que já está em algum pedido não pode sumir, senão o histórico quebra
     public function excluir($id) {
         try {
             $sql = $this->pdo->prepare('DELETE FROM produtos WHERE id = ?');

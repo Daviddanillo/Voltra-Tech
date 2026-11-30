@@ -1,7 +1,10 @@
 <?php include 'views/layout/header.php'; ?>
 
-<nav aria-label="Caminho" class="small mb-2">
-  <a href="index.php">Início</a> › <?= escapar($titulo) ?>
+<nav aria-label="Caminho">
+  <ol class="breadcrumb small mb-2">
+    <li class="breadcrumb-item"><a href="index.php">Início</a></li>
+    <li class="breadcrumb-item active" aria-current="page"><?= escapar($titulo) ?></li>
+  </ol>
 </nav>
 <h1 class="h2 fw-bold"><?= escapar($titulo) ?>
   <small id="total-produtos" class="fs-6 fw-normal texto-cinza"><?= count($produtos) ?> produtos encontrados</small></h1>

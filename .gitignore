@@ -3,3 +3,6 @@ includes/config.php
 
 # Respostas da SerpApi guardadas para não gastar requisição de novo
 cache/*.json
+
+# Dependências da ferramenta de wireframes (cd tools && npm install)
+tools/node_modules/

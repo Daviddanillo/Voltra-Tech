@@ -59,19 +59,26 @@
   <aside class="col-lg-4">
     <div class="painel p-4">
       <h2 class="h4 fw-bold">Resumo do pedido</h2>
-      <table class="table table-borderless table-sm mb-2">
-        <tr><td>Subtotal</td><td class="text-end" id="resumo-subtotal"></td></tr>
-        <tr><td>Frete</td><td class="text-end texto-economia" id="resumo-frete"></td></tr>
-        <tr><td>Desconto</td><td class="text-end texto-economia" id="resumo-desconto"></td></tr>
-        <tr class="border-top"><th class="fs-5">Total</th><th class="text-end preco" id="resumo-total"></th></tr>
-      </table>
+      <!-- Campos calculados pelo JavaScript; o servidor refaz a conta -->
+      <div class="row g-0 align-items-center">
+        <label for="resumo-subtotal" class="col-5">Subtotal</label>
+        <div class="col-7"><input type="text" readonly tabindex="-1" class="form-control-plaintext text-end" id="resumo-subtotal"></div>
+        <label for="resumo-frete" class="col-5">Frete</label>
+        <div class="col-7"><input type="text" readonly tabindex="-1" class="form-control-plaintext text-end texto-economia" id="resumo-frete"></div>
+        <label for="resumo-desconto" class="col-5">Desconto</label>
+        <div class="col-7"><input type="text" readonly tabindex="-1" class="form-control-plaintext text-end texto-economia" id="resumo-desconto"></div>
+      </div>
+      <div class="row g-0 align-items-center border-top">
+        <label for="resumo-total" class="col-5 fs-5 fw-bold">Total</label>
+        <div class="col-7"><input type="text" readonly tabindex="-1" class="form-control-plaintext text-end preco" id="resumo-total"></div>
+      </div>
 
-      <p class="fw-semibold mb-2">Como você quer pagar?</p>
-      <div class="form-check border rounded p-3 ps-5 mb-2">
+      <p class="fw-semibold mt-3 mb-2">Como você quer pagar?</p>
+      <div class="form-check border-top py-2 ps-4">
         <input class="form-check-input" type="radio" name="pagamento" id="pix" value="pix" checked>
         <label class="form-check-label" for="pix"><strong>Pix</strong> <span class="badge selo-frete">10% off</span></label>
       </div>
-      <div class="form-check border rounded p-3 ps-5 mb-3">
+      <div class="form-check border-top border-bottom py-2 ps-4 mb-3">
         <input class="form-check-input" type="radio" name="pagamento" id="cartao" value="cartao">
         <label class="form-check-label" for="cartao"><strong>Cartão de crédito</strong> em até 12x sem juros</label>
       </div>

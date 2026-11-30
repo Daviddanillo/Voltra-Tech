@@ -1,0 +1,96 @@
+/* Injetado pelo tools/wireframes.js: transforma a página pronta em wireframe de esqueleto,
+   como os de baixa fidelidade feitos no Figma: sem texto, sem foto, sem cor, só blocos em tons de cinza */
+
+/* Zera cor, fundo, sombra e efeito de tudo */
+*, *::before, *::after {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  clip-path: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+  transition: none !important;
+  animation: none !important;
+  text-decoration: none !important;
+}
+/* :not(#wf) dá peso de id, para vencer utilitários como .text-white */
+*:not(#wf), *:not(#wf)::before, *:not(#wf)::after, ::placeholder { color: transparent !important; }
+html, body { background-color: #fff !important; }
+
+/* Cada trecho de texto vira uma barra arredondada (o script embrulha o texto em .wf-texto) */
+.wf-texto {
+  background-color: #a3a3a3 !important;
+  border-radius: 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+h1 .wf-texto, h2 .wf-texto, h3 .wf-texto, .titulo-secao .wf-texto, .preco .wf-texto, .logo .wf-texto {
+  background-color: #404040 !important; /* títulos e preços bem mais escuros */
+}
+
+/* Faixas de cabeçalho, rodapé e blocos de destaque: área cinza com contorno */
+.faixa-topo, .barra-marca, .rodape, .hero-build, .faixa-ofertas, thead th, .alert, .toast {
+  background-color: #e5e5e5 !important;
+}
+.barra-marca, .rodape, .hero-build, .faixa-ofertas, .alert { border: 1.5px solid #262626 !important; }
+.menu { background-color: #fff !important; border-bottom: 1.5px solid #262626 !important; }
+
+/* Painéis e cards: caixa branca com contorno escuro */
+.painel, .card-produto, .peca-montagem, .caixa-preco, .dropdown-menu, .list-group-item {
+  background-color: #fff !important;
+  border: 1.5px solid #262626 !important;
+  border-radius: 8px !important;
+}
+
+/* Botões: retângulo escuro; o texto dentro vira uma barra clara */
+.btn, .departamento, .nav-tabs .nav-link.active {
+  background-color: #262626 !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+}
+.btn .wf-texto, .departamento .wf-texto, .nav-link.active .wf-texto { background-color: #d4d4d4 !important; }
+/* Botões de contorno e abas inativas: só a borda escura */
+.btn-outline-primary, .btn-outline-secondary, .btn-light, .nav-tabs .nav-link:not(.active) {
+  background-color: #fff !important;
+  border: 1.5px solid #262626 !important;
+}
+.btn-outline-primary .wf-texto, .btn-outline-secondary .wf-texto, .btn-light .wf-texto { background-color: #737373 !important; }
+
+/* Selos e etiquetas: pílula com contorno */
+.badge, .texto-desconto, .selo-frete, .spec, .contador, .posicao {
+  background-color: #d4d4d4 !important;
+  border: 1px solid #262626 !important;
+  border-radius: 999px !important;
+}
+.badge .wf-texto, .texto-desconto .wf-texto, .selo-frete .wf-texto, .spec .wf-texto, .contador .wf-texto {
+  background-color: #525252 !important;
+}
+
+/* Campos de formulário: caixa branca vazia com borda escura */
+.form-control, .form-select, textarea, input[type="file"] {
+  background-color: #fff !important;
+  border: 1.5px solid #525252 !important;
+  border-radius: 6px !important;
+}
+.form-control-plaintext { background-color: #d4d4d4 !important; border-radius: 3px; }
+.form-check-input { background-color: #fff !important; border: 1.5px solid #262626 !important; }
+.form-check-input:checked { background-color: #262626 !important; }
+
+/* Tabelas e divisórias em cinza médio */
+.table, .table > :not(caption) > * > * { border-color: #8a8a8a !important; }
+.border, .border-top, .border-bottom, .border-start, .border-end, hr { border-color: #8a8a8a !important; }
+.rodape * { border-color: #8a8a8a !important; }
+.progress, .barra-estoque { background-color: #d4d4d4 !important; border-radius: 999px !important; }
+.progress-bar, .barra-estoque div { background-color: #404040 !important; }
+
+/* Ícones viram círculos escuros */
+.bi::before {
+  content: "" !important;
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  border-radius: 50%;
+  background-color: #404040 !important;
+  vertical-align: -0.1em;
+}
