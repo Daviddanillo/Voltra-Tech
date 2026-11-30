@@ -46,7 +46,7 @@ const botaoCupom = document.getElementById('copiar-cupom');
 if (botaoCupom) {
   botaoCupom.addEventListener('click', function () {
     navigator.clipboard.writeText('BEMVINDO5');
-    botaoCupom.textContent = 'Cupom copiado!';
+    botaoCupom.textContent = 'Cupom copiado';
   });
 }
 
