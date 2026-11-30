@@ -2,7 +2,7 @@
 
 <div class="painel p-5 text-center mx-auto" style="max-width: 600px">
   <i class="bi bi-check-circle-fill texto-economia display-3"></i>
-  <h1 class="h3 fw-bold mt-3">Pedido nº <?= $pedido['numero'] ?> confirmado!</h1>
+  <h1 class="h2 fw-bold mt-3">Pedido nº <?= $pedido['numero'] ?> confirmado</h1>
   <p class="fs-5 mb-1">Total: <strong><?= brl($pedido['total']) ?></strong></p>
   <p class="text-secondary">
     <?php if ($pedido['pagamento'] == 'pix') { ?>
@@ -12,7 +12,10 @@
     <?php } ?>
     Entrega para <?= escapar($pedido['regiao']) ?>.
   </p>
-  <a href="index.php" class="btn btn-primary">Voltar para a loja</a>
+  <div class="d-flex flex-wrap justify-content-center gap-2">
+    <a href="pedidos.php?id=<?= $pedido['numero'] ?>" class="btn btn-primary">Acompanhar pedido</a>
+    <a href="index.php" class="btn btn-outline-primary">Voltar para a loja</a>
+  </div>
 </div>
 
 <!-- A compra já está salva no banco, então o carrinho do navegador pode ser esvaziado -->
