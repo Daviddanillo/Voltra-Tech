@@ -84,11 +84,16 @@ function mostrarEnergia(montagem, consumo, problemas) {
   problemas.forEach(function (problema) {
     const item = document.createElement('p');
     item.className = 'text-danger mb-1';
-    item.textContent = '✖ ' + problema;
+    item.innerHTML = '<i class="bi bi-x-circle"></i> ';
+    item.append(problema); // append entra como texto, igual ao textContent
     avisos.appendChild(item);
   });
   if (problemas.length == 0 && montagem['processadores'] && montagem['placas-mae'] && fonte) {
-    avisos.innerHTML = '<p class="texto-economia mb-0">✔ Soquete ' + montagem['processadores'].dataset.soquete + ' confere e a fonte tem folga.</p>';
+    const item = document.createElement('p');
+    item.className = 'texto-economia mb-0';
+    item.innerHTML = '<i class="bi bi-check-circle"></i> ';
+    item.append('Soquete ' + montagem['processadores'].dataset.soquete + ' confere e a fonte tem folga.');
+    avisos.appendChild(item);
   }
 }
 

@@ -156,10 +156,10 @@ function atualizarResumo() {
   }
   const total = subtotal - desconto + frete;
 
-  document.getElementById('resumo-subtotal').textContent = formatarDinheiro(subtotal);
-  document.getElementById('resumo-frete').textContent = frete == 0 ? 'Grátis' : formatarDinheiro(frete);
-  document.getElementById('resumo-desconto').textContent = '- ' + formatarDinheiro(desconto);
-  document.getElementById('resumo-total').textContent = formatarDinheiro(total);
+  document.getElementById('resumo-subtotal').value = formatarDinheiro(subtotal);
+  document.getElementById('resumo-frete').value = frete == 0 ? 'Grátis' : formatarDinheiro(frete);
+  document.getElementById('resumo-desconto').value = '- ' + formatarDinheiro(desconto);
+  document.getElementById('resumo-total').value = formatarDinheiro(total);
 
   mostrarBarraFrete(subtotal);
   montarParcelas(total);
@@ -173,7 +173,7 @@ function mostrarBarraFrete(subtotal) {
   const barra = document.getElementById('barra-frete');
 
   if (subtotal > 1000) {
-    texto.textContent = 'Parabéns! Seu pedido tem frete grátis.';
+    texto.textContent = 'Seu pedido tem frete grátis.';
     barra.style.width = '100%';
   } else {
     texto.textContent = 'Faltam ' + formatarDinheiro(1000 - subtotal) + ' para ganhar frete grátis.';
