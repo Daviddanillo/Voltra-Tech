@@ -1,0 +1,53 @@
+/* Injetado pelo tools/wireframes.js: transforma a página pronta em wireframe (cinza, sem foto, sem fonte da marca) */
+
+/* Uma fonte só, texto escuro, nada de cor, sombra, foto de fundo ou efeito */
+*, *::before, *::after {
+  font-family: Arial, Helvetica, sans-serif !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  clip-path: none !important;
+  mix-blend-mode: normal !important;
+  filter: none !important;
+  opacity: 1 !important;
+  transition: none !important;
+  animation: none !important;
+  text-decoration-color: #888 !important;
+}
+html, body { background-color: #fff !important; }
+/* :not(#wf) dá peso de id, para vencer utilitários como .text-white e .text-secondary */
+*:not(#wf), *:not(#wf)::before, *:not(#wf)::after { color: #222 !important; }
+
+/* Blocos que eram escuros ou coloridos viram cinza claro com contorno */
+.faixa-topo, .barra-marca, .rodape, .hero-build, .faixa-ofertas, .peca-montagem, .posicao, .contador,
+.bg-destaque, .badge, .texto-desconto, .selo-frete, .spec, .alert, .toast, thead th, .progress, .barra-estoque {
+  background-color: #eee !important;
+}
+.hero-build, .faixa-ofertas, .peca-montagem, .alert, .badge, .texto-desconto, .selo-frete, .spec, .contador, .posicao {
+  border: 1px solid #888 !important;
+}
+.progress-bar, .barra-estoque div { background-color: #aaa !important; }
+.foto-produto, .card-produto, .painel { background-color: #fff !important; }
+
+/* Contorno em painéis, cards, botões, campos e tabelas */
+.painel, .card-produto, .caixa-preco, .departamento, .btn, .form-control, .form-select, .form-check-input,
+.dropdown-menu, .nav-tabs .nav-link.active, .table, .list-group-item, textarea, input[type="file"] {
+  border: 1px solid #888 !important;
+  border-radius: 0 !important;
+}
+.btn { background-color: #f4f4f4 !important; }
+.form-control-plaintext { border-bottom: 1px dashed #888 !important; }
+.table > :not(caption) > * > * { border-bottom-color: #bbb !important; }
+.border, .border-top, .border-bottom, .border-start, .border-end, hr { border-color: #bbb !important; }
+.form-check-input:checked { background-color: #888 !important; }
+
+/* Ícones viram quadradinhos do mesmo tamanho */
+.bi::before {
+  content: "" !important;
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  border: 1px solid #555;
+  vertical-align: -0.1em;
+}

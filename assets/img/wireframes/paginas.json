@@ -1,0 +1,72 @@
+[
+  {
+    "slug": "inicio",
+    "titulo": "Início",
+    "url": "index.php"
+  },
+  {
+    "slug": "catalogo",
+    "titulo": "Catálogo",
+    "url": "catalogo.php"
+  },
+  {
+    "slug": "favoritos",
+    "titulo": "Favoritos",
+    "url": "catalogo.php?favoritos=1"
+  },
+  {
+    "slug": "produto",
+    "titulo": "Produto",
+    "url": "produto.php?id=1"
+  },
+  {
+    "slug": "carrinho",
+    "titulo": "Carrinho",
+    "url": "carrinho.php"
+  },
+  {
+    "slug": "montador",
+    "titulo": "Voltra Build (montador)",
+    "url": "montador.php"
+  },
+  {
+    "slug": "conta",
+    "titulo": "Entrar ou cadastrar",
+    "url": "conta.php"
+  },
+  {
+    "slug": "pedido-confirmado",
+    "titulo": "Pedido confirmado",
+    "url": "finalizar.php"
+  },
+  {
+    "slug": "meus-pedidos",
+    "titulo": "Meus pedidos",
+    "url": "pedidos.php"
+  },
+  {
+    "slug": "pedido",
+    "titulo": "Detalhe do pedido",
+    "url": "pedidos.php?id=2"
+  },
+  {
+    "slug": "admin",
+    "titulo": "Admin: produtos",
+    "url": "admin.php"
+  },
+  {
+    "slug": "admin-pedidos",
+    "titulo": "Admin: pedidos",
+    "url": "admin_pedidos.php"
+  },
+  {
+    "slug": "admin-pedido",
+    "titulo": "Admin: detalhe do pedido",
+    "url": "admin_pedidos.php?id=2"
+  },
+  {
+    "slug": "apresentacao",
+    "titulo": "Apresentação do projeto",
+    "url": "apresentacao.php"
+  }
+]

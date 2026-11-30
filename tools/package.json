@@ -1,0 +1,11 @@
+{
+  "name": "voltra-tech-tools",
+  "private": true,
+  "description": "Ferramenta de documentação: gera os wireframes e roda o teste de fumaça. O site não depende dela.",
+  "scripts": {
+    "wireframes": "node wireframes.js"
+  },
+  "dependencies": {
+    "playwright": "1.65.1"
+  }
+}

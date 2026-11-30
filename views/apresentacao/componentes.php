@@ -56,11 +56,17 @@
       <span class="spec">750 W</span>
       <span class="texto-desconto">-15%</span>
     </div>
-    <ol class="list-unstyled d-flex flex-wrap gap-2 mb-0">
-      <li class="badge bg-destaque">Recebido</li>
-      <li class="badge bg-destaque">Pago</li>
-      <li class="badge text-bg-light border">Enviado</li>
-      <li class="badge text-bg-light border">Entregue</li>
+    <!-- Mesmo trecho das etapas de views/componentes/pedido_resumo.php, com um pedido de exemplo no status "Pago" -->
+    <?php $etapas = ['Recebido', 'Pago', 'Enviado', 'Entregue']; $etapa_atual = 1; ?>
+    <ol class="list-unstyled row row-cols-2 row-cols-md-4 g-2 mb-0">
+      <?php foreach ($etapas as $i => $etapa) { ?>
+        <li class="col">
+          <div class="p-2 border text-center <?= $i <= $etapa_atual ? 'bg-destaque text-white' : 'texto-cinza' ?>"
+            <?= $i == $etapa_atual ? 'aria-current="step"' : '' ?>>
+            <?= escapar($etapa) ?>
+          </div>
+        </li>
+      <?php } ?>
     </ol>
   </div>
 </section>
