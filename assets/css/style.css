@@ -1,98 +1,92 @@
-/* Cores da marca: cada uma tem uma função fixa (60% neutro, 30% marca, 10% destaque) */
+/* Cores da marca: um cinza só (zinc), o carvão da marca e o azul de ação. Toda cor do site sai daqui */
 :root {
   --marca: #18181B;          /* carvão: cabeçalho, faixas escuras e rodapé */
   --marca-escuro: #27272A;   /* hover e blocos sobre o carvão */
-  --marca-noite: #18181B;
   --destaque: #2563EB;       /* azul cobalto: ações (comprar, buscar, montar) */
-  --destaque-hover: #1D4ED8;
-  --destaque-texto: #1D4ED8; /* azul escrito sobre fundo claro */
+  --destaque-escuro: #1D4ED8; /* hover do botão e azul escrito sobre fundo claro */
   --destaque-claro: #60A5FA; /* azul escrito sobre o carvão (contraste) */
-  --vermelho: #DC2626;
+  --escuro: #18181B;         /* texto */
+  --cinza: #52525B;          /* texto de apoio */
+  --cinza-claro: #A1A1AA;    /* texto sobre o carvão e botão desabilitado */
+  --fundo: #F4F4F5;          /* fundo da página e das fotos */
+  --borda: #E4E4E7;
   --verde: #047857;
   --verde-claro: #ECFDF5;
-  --escuro: #0F172A;
-  --cinza: #475569;
-  --fundo: #F8FAFC;
-  --suave: #F1F5F9;          /* fundo das fotos, etiquetas e banners secundários */
-  --borda: #E2E8F0;
-  --corte: 14px;             /* tamanho do canto cortado */
-  --fonte-tecnica: 'Chakra Petch', sans-serif;
+  --vermelho: #DC2626;
+  --corte: 24px;             /* tamanho do canto cortado do banner e da faixa de ofertas */
+  --fonte-titulo: 'Chakra Petch', sans-serif;
+  --fonte-texto: 'Figtree', sans-serif;
   /* O Bootstrap passa a usar as cores da marca e nenhum canto arredondado */
   --bs-primary-rgb: 24, 24, 27;
-  --bs-secondary-rgb: 71, 85, 105;
+  --bs-secondary-rgb: 82, 82, 91;
+  --bs-secondary-color: var(--cinza);
   --bs-link-color-rgb: 29, 78, 216;
   --bs-link-hover-color-rgb: 37, 99, 235;
   --bs-border-radius: 0; --bs-border-radius-sm: 0; --bs-border-radius-lg: 0; --bs-border-radius-pill: 0;
 }
 
-body { font-family: 'Figtree', sans-serif; background: var(--fundo); color: var(--escuro); }
+html, body { overflow-x: clip; } /* nada passa da largura da tela no celular */
+body { font-family: var(--fonte-texto); background: var(--fundo); color: var(--escuro); }
 .container-voltra { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
-/* Títulos, preços, botões e números usam a fonte técnica, de cantos cortados como a marca */
-h1, h2, h3, .titulo-secao, .logo, .preco, .btn, .contador, .posicao, .spec, .rotulo { font-family: var(--fonte-tecnica); }
-h1, h2, h3, .titulo-secao { font-weight: 700; letter-spacing: -0.01em; }
-.titulo-secao { font-size: 1.75rem; margin: 0; }
-/* Traço diagonal antes de cada título de seção, no ângulo do raio da logo */
-.titulo-secao::before { content: ''; display: inline-block; width: 10px; height: 24px; margin-right: 12px;
-                        background: var(--destaque); transform: skewX(-20deg); vertical-align: -3px; }
+/* A fonte técnica fica só na logo, nos títulos e nos preços; o resto usa a fonte do texto */
+h1, h2, h3, .titulo-secao, .logo, .preco { font-family: var(--fonte-titulo); }
+h1, h2, h3, .titulo-secao { font-weight: 700; letter-spacing: -0.01em; overflow-wrap: break-word; }
+.titulo-secao { font-size: 1.5rem; margin: 0; }
+h1 small { font-family: var(--fonte-texto); } /* o complemento do título usa a fonte do texto */
 .texto-cinza { color: var(--cinza); }
-.texto-suave { color: #A1A1AA; } /* texto secundário sobre fundo escuro */
-.rotulo { font-size: 0.75rem; font-weight: 600; color: var(--destaque-claro); }
-a, .btn, .foto-produto, .foto-produto img, .departamento { transition: all 0.15s ease; }
+.texto-suave { color: var(--cinza-claro); } /* texto secundário sobre fundo escuro */
+/* Só as cores mudam no hover, e a transição diz quais */
+a, .btn, .departamento { transition: background-color 0.15s, color 0.15s, border-color 0.15s; }
 :focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
-/* A marca visual da Voltra: canto cortado, como o de um chip. Cada bloco só muda o tamanho do corte */
-.chanfro, .hero-build, .card-produto, .painel, .caixa-preco, .faixa-ofertas, .btn, .spec, .posicao, .departamento, .foto-produto-grande {
+/* A marca visual da Voltra: canto cortado, como o de um chip, só nos dois blocos escuros da página inicial */
+.hero-build, .faixa-ofertas {
   clip-path: polygon(var(--corte) 0, 100% 0, 100% calc(100% - var(--corte)), calc(100% - var(--corte)) 100%, 0 100%, 0 var(--corte)); }
-.btn { --corte: 8px; }
-.btn-outline-primary { --corte: 0px; } /* no botão só com borda, o corte apagaria a borda dos cantos */
-.spec, .posicao { --corte: 5px; }
-.btn:focus-visible { clip-path: none; } /* sem o corte, o contorno do foco aparece inteiro */
-.spec { display: inline-block; background: var(--suave); color: var(--marca); font-size: 0.75rem; font-weight: 600;
+.spec { display: inline-block; background: var(--fundo); color: var(--marca); font-size: 0.75rem; font-weight: 600;
         padding: 2px 8px; white-space: nowrap; }
 
 /* Cabeçalho */
-.faixa-topo { background: var(--marca-noite); color: #A1A1AA; }
+.faixa-topo { background: var(--marca); color: var(--cinza-claro); }
 .barra-marca { background: var(--marca); color: #fff; }
 .logo { color: #fff; text-decoration: none; font-weight: 700; font-size: 1.5rem; }
 .busca { flex: 1 1 100%; }
 @media (min-width: 992px) { .busca { flex-basis: 0; } }
 .busca .form-control { height: 48px; border: 0; }
-.busca .btn { width: 56px; --corte: 0px; }
+.busca .btn { width: 56px; }
 .atalho { color: #fff; text-decoration: none; display: flex; align-items: center; gap: 10px;
           min-height: 44px; font-size: 0.85rem; line-height: 1.2; }
 .atalho:hover { color: var(--destaque-claro); }
 .atalho .bi { font-size: 1.4rem; }
 .menu a { color: var(--escuro); text-decoration: none; font-weight: 600; }
-.menu a:hover, .menu .link-oferta { color: var(--destaque-texto); }
+.menu a:hover, .menu .link-oferta { color: var(--destaque-escuro); }
 .menu .container-voltra { scrollbar-width: none; } /* rola no celular sem mostrar a barra */
 
 /* Botões e estados */
-.btn { font-weight: 700; }
+.btn { font-weight: 600; }
 .btn-primary { --bs-btn-bg: var(--marca); --bs-btn-border-color: var(--marca);
                --bs-btn-hover-bg: var(--marca-escuro); --bs-btn-hover-border-color: var(--marca-escuro);
                --bs-btn-active-bg: var(--marca-escuro); --bs-btn-active-border-color: var(--marca-escuro);
-               --bs-btn-disabled-bg: #9CA3AF; --bs-btn-disabled-border-color: #9CA3AF; }
+               --bs-btn-disabled-bg: var(--cinza-claro); --bs-btn-disabled-border-color: var(--cinza-claro); }
 .btn-outline-primary { --bs-btn-color: var(--marca); --bs-btn-border-color: var(--marca);
                        --bs-btn-hover-bg: var(--marca); --bs-btn-hover-border-color: var(--marca);
                        --bs-btn-active-bg: var(--marca); --bs-btn-active-border-color: var(--marca); }
 /* Azul = ação: comprar, buscar e montar */
 .btn-destaque { --bs-btn-bg: var(--destaque); --bs-btn-border-color: var(--destaque); --bs-btn-color: #fff;
-                --bs-btn-hover-bg: var(--destaque-hover); --bs-btn-hover-border-color: var(--destaque-hover); --bs-btn-hover-color: #fff;
-                --bs-btn-active-bg: var(--destaque-hover); --bs-btn-active-color: #fff;
-                --bs-btn-disabled-bg: #CBD0DC; --bs-btn-disabled-border-color: #CBD0DC; --bs-btn-disabled-color: var(--cinza); }
+                --bs-btn-hover-bg: var(--destaque-escuro); --bs-btn-hover-border-color: var(--destaque-escuro); --bs-btn-hover-color: #fff;
+                --bs-btn-active-bg: var(--destaque-escuro); --bs-btn-active-color: #fff;
+                --bs-btn-disabled-bg: var(--borda); --bs-btn-disabled-border-color: var(--borda); --bs-btn-disabled-color: var(--cinza); }
 .bg-destaque { background: var(--destaque); color: #fff; }
 .btn-comprar.adicionado { --bs-btn-bg: var(--verde); --bs-btn-border-color: var(--verde); --bs-btn-color: #fff;
                           --bs-btn-hover-bg: var(--verde); --bs-btn-hover-border-color: var(--verde); --bs-btn-hover-color: #fff; }
 .form-check-input:checked { background-color: var(--marca); border-color: var(--marca); }
-.pulsar { animation: pulsar 0.4s; }
+.pulsar { animation: pulsar 0.3s; }
 @keyframes pulsar { 50% { transform: scale(1.3); } }
 
-/* Card de produto: sem borda nem sombra, o corte é que desenha o card */
+/* Card de produto: fundo branco e borda fina */
 .card-produto { background: #fff; color: var(--escuro); border: 1px solid var(--borda); }
-.foto-produto { position: relative; display: block; background: var(--suave); aspect-ratio: 5 / 4; padding: 18px; }
-.card-produto:hover .foto-produto { background: #E4E8F1; }
-.card-produto:hover .foto-produto img { transform: translateY(-4px); }
+.foto-produto { position: relative; display: block; background: var(--fundo); aspect-ratio: 5 / 4; padding: 18px; }
+.card-produto:hover .foto-produto { background: var(--borda); }
 /* multiply some com o fundo branco das fotos: todas ficam no mesmo cinza */
 .foto-produto img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
 .esgotado .foto-produto img { opacity: 0.35; filter: grayscale(1); }
@@ -101,47 +95,46 @@ a, .btn, .foto-produto, .foto-produto img, .departamento { transition: all 0.15s
 .btn-favorito:hover, .btn-favorito.ativo { color: var(--vermelho); }
 .nome-produto { color: var(--escuro); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.35;
                 min-height: 2.7em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.nome-produto:hover { color: var(--destaque-texto); }
+.nome-produto:hover { color: var(--destaque-escuro); }
 .preco { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.1; }
 @media (max-width: 576px) { .card-produto .preco { font-size: 1.25rem; } }
 .texto-desconto { background: var(--verde); color: #fff; font-size: 0.75rem; font-weight: 700; padding: 1px 6px; }
-.barra-estoque { height: 6px; background: #EFF6FF; margin-top: 4px; }
+.barra-estoque { height: 6px; background: var(--borda); margin-top: 4px; }
 .barra-estoque div { height: 100%; background: var(--destaque); }
 .linha-info { min-height: 1.5rem; } /* mantém os preços alinhados entre os cards */
 .selo-frete { background: var(--verde-claro); color: var(--verde); }
 .texto-economia { color: var(--verde); font-weight: 600; }
-.texto-destaque { color: var(--destaque-texto); }
+.texto-destaque { color: var(--destaque-escuro); }
 
 /* Página inicial */
 .painel { background: #fff; }
-.hero-build { background: var(--marca-noite); color: #fff; --corte: 28px; }
+.hero-build { background: var(--marca); color: #fff; }
 .hero-build h1 { font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1.05; }
 /* Cada peça da montagem de exemplo: uma linha de diagnóstico com o resultado da conferência */
 .peca-montagem { background: var(--marca-escuro); padding: 8px 12px; margin-bottom: 6px; }
 .peca-montagem img { width: 48px; height: 48px; object-fit: contain; background: #fff; padding: 4px; flex-shrink: 0; }
 .confere { color: var(--destaque-claro); }
-.banner-secundario { background: var(--suave); }
 .bloco-promo img { width: 130px; height: 110px; object-fit: contain; mix-blend-mode: multiply; }
-.faixa-ofertas { background: var(--marca-noite); color: #fff; --corte: 24px; }
+.faixa-ofertas { background: var(--marca); color: #fff; }
 .contador { background: var(--destaque); color: #fff; padding: 2px 10px; font-size: 1.35rem; font-weight: 700;
             font-variant-numeric: tabular-nums; }
 .departamento { display: block; background: #fff; color: var(--escuro); text-decoration: none; font-weight: 600;
-                font-size: 0.85rem; padding: 16px 8px; --corte: 10px; }
+                font-size: 0.85rem; padding: 16px 8px; }
 .departamento img { width: 72px; height: 72px; object-fit: contain; mix-blend-mode: multiply; }
 .departamento:hover { background: var(--marca); color: #fff; }
 .departamento:hover img { mix-blend-mode: normal; }
 .posicao { font-size: 1.25rem; font-weight: 700; width: 44px; height: 44px; background: var(--marca); color: #fff;
-           flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+           flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
 .ranking img { width: 64px; height: 64px; object-fit: contain; flex-shrink: 0; mix-blend-mode: multiply; }
 .ranking .nome-produto { min-height: 0; }
-.marca-link { color: var(--cinza); font-family: var(--fonte-tecnica); font-weight: 700; font-size: 1.25rem; text-decoration: none; }
-.marca-link:hover { color: var(--destaque-texto); }
+.marca-link { color: var(--cinza); font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+.marca-link:hover { color: var(--destaque-escuro); }
 
 /* Outras páginas */
 .caixa-preco { background: #fff; padding: 20px; }
-.foto-produto-grande { --corte: 24px; }
 .img-carrinho { width: 64px; height: 48px; object-fit: contain; }
-.rodape { background: var(--marca-noite); color: #A1A1AA; }
-.btn-whatsapp { width: 56px; height: 56px; background: #25D366; }
+.rodape { background: var(--marca); color: var(--cinza-claro); }
+.rodape a { color: var(--cinza-claro); }
+.rodape a:hover { color: #fff; }
 .foto-serp img { aspect-ratio: 1; object-fit: contain; background: #fff; cursor: pointer; }
 .foto-serp input:checked + img { outline: 3px solid var(--destaque); }

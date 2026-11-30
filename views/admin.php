@@ -1,21 +1,18 @@
 <?php include 'views/layout/header.php'; ?>
 
-<div class="d-flex justify-content-between align-items-center mb-3">
+<?php $aba_admin = 'produtos'; include 'views/componentes/menu_admin.php'; ?>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
   <div>
     <h1 class="h2 fw-bold mb-0">Produtos</h1>
-    <p class="text-secondary mb-0">Olá, <?= escapar($_SESSION['usuario_nome']) ?>. Gerencie o catálogo da loja.</p>
+    <!-- O resumo do catálogo numa frase -->
+    <p class="text-secondary mb-0"><?= $resumo['total'] ?> produtos cadastrados em <?= count($categorias) ?> categorias, <?= $resumo['sem_estoque'] ?> sem estoque.</p>
   </div>
   <a href="admin.php#formulario" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Novo produto</a>
 </div>
 
 <?php if ($mensagem) { ?><div class="alert alert-success"><?= escapar($mensagem) ?></div><?php } ?>
 <?php if ($erro) { ?><div class="alert alert-danger"><?= escapar($erro) ?></div><?php } ?>
-
-<div class="row g-3 mb-3">
-  <div class="col-4"><div class="painel p-3">Produtos cadastrados<br><strong class="fs-3"><?= $resumo['total'] ?></strong></div></div>
-  <div class="col-4"><div class="painel p-3">Sem estoque<br><strong class="fs-3"><?= $resumo['sem_estoque'] ?></strong></div></div>
-  <div class="col-4"><div class="painel p-3">Categorias<br><strong class="fs-3"><?= count($categorias) ?></strong></div></div>
-</div>
 
 <div class="row g-3">
   <section class="col-xl-8">
@@ -98,7 +95,7 @@
           <?php foreach ($fotos as $i => $foto) { ?>
             <label class="col-4 foto-serp">
               <input type="radio" name="foto_serp" value="<?= $i ?>" class="visually-hidden">
-              <img src="<?= escapar($foto['thumbnail']) ?>" alt="Foto <?= $i + 1 ?>, de <?= escapar($foto['source']) ?>" class="w-100 rounded border">
+              <img src="<?= escapar($foto['thumbnail']) ?>" alt="Foto <?= $i + 1 ?>, de <?= escapar($foto['source']) ?>" class="w-100 border">
             </label>
           <?php } ?>
         </div>
