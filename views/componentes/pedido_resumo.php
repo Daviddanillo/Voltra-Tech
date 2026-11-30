@@ -7,9 +7,9 @@ $etapa_atual = array_search($pedido['status'], $etapas);
   <h2 class="h5 fw-bold">Andamento</h2>
   <ol class="list-unstyled row row-cols-2 row-cols-md-4 g-2 mb-0">
     <?php foreach ($etapas as $i => $etapa) { ?>
-      <!-- Etapas já feitas ficam em azul; a atual também recebe aria-current -->
+      <!-- Etapa atual em azul cheio; as já feitas em texto azul; as próximas em cinza -->
       <li class="col">
-        <div class="p-2 border text-center <?= $i <= $etapa_atual ? 'bg-destaque text-white' : 'texto-cinza' ?>"
+        <div class="p-2 border text-center <?= $i == $etapa_atual ? 'bg-destaque text-white fw-bold' : ($i < $etapa_atual ? 'texto-destaque' : 'texto-cinza') ?>"
           <?= $i == $etapa_atual ? 'aria-current="step"' : '' ?>>
           <?= escapar($etapa) ?>
         </div>
@@ -23,7 +23,7 @@ $etapa_atual = array_search($pedido['status'], $etapas);
   <div class="table-responsive">
     <table class="table align-middle">
       <thead>
-        <tr><th>Produto</th><th class="text-end">Qtd.</th><th class="text-end">Preço</th><th class="text-end">Total</th></tr>
+        <tr><th>Produto</th><th class="text-end">Qtd.</th><th class="text-end d-none d-sm-table-cell">Preço</th><th class="text-end">Total</th></tr>
       </thead>
       <tbody>
         <?php foreach ($itens as $item) { ?>
@@ -35,7 +35,7 @@ $etapa_atual = array_search($pedido['status'], $etapas);
               </div>
             </td>
             <td class="text-end"><?= $item['quantidade'] ?></td>
-            <td class="text-end text-nowrap"><?= brl($item['preco_unitario']) ?></td>
+            <td class="text-end text-nowrap d-none d-sm-table-cell"><?= brl($item['preco_unitario']) ?></td>
             <td class="text-end text-nowrap"><?= brl($item['preco_unitario'] * $item['quantidade']) ?></td>
           </tr>
         <?php } ?>

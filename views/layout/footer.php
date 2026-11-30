@@ -12,7 +12,7 @@
           <li class="mb-1"><a href="catalogo.php">Todos os produtos</a></li>
           <li class="mb-1"><a href="montador.php">Voltra Build</a></li>
           <li class="mb-1"><a href="pedidos.php">Meus pedidos</a></li>
-          <li class="mb-1"><a href="conta.php">Entrar</a></li>
+          <?php if (!isset($_SESSION['usuario_id'])) { ?><li class="mb-1"><a href="conta.php">Entrar</a></li><?php } ?>
         </ul>
       </div>
       <!-- Políticas da loja: só texto, porque não têm página própria -->

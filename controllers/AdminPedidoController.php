@@ -35,10 +35,10 @@ class AdminPedidoController extends Base {
     // Só aceita um dos 4 status da lista: qualquer outro valor vindo do navegador é ignorado
     public function mudarStatus() {
         $pedidoModel = new Pedido($this->pdo);
-        $id = (int) $_POST['id'];
+        $id = (int) ($_POST['id'] ?? 0);
         $status = $_POST['status'] ?? '';
 
-        if (in_array($status, $pedidoModel->status, true)) {
+        if (in_array($status, $pedidoModel->status, true) && $pedidoModel->buscar($id)) {
             $pedidoModel->mudarStatus($id, $status);
             $_SESSION['admin_mensagem'] = 'Status do pedido alterado para ' . $status . '.';
         }

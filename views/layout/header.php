@@ -34,7 +34,7 @@
       <div class="d-flex align-items-center gap-3">
         <?php if (isset($_SESSION['usuario_id'])) { ?>
           <div class="dropdown">
-            <button type="button" class="atalho border-0 bg-transparent dropdown-toggle" data-bs-toggle="dropdown" aria-label="Minha conta">
+            <button type="button" class="atalho border-0 bg-transparent dropdown-toggle" data-bs-toggle="dropdown" aria-label="Olá, <?= escapar($_SESSION['usuario_nome']) ?>: minha conta">
               <i class="bi bi-person-circle"></i><span class="d-none d-lg-inline text-start">Olá,<br><strong><?= escapar($_SESSION['usuario_nome']) ?></strong></span>
             </button>
             <ul class="dropdown-menu dropdown-menu-end">

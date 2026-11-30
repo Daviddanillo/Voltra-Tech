@@ -61,7 +61,7 @@
     <ol class="list-unstyled row row-cols-2 row-cols-md-4 g-2 mb-0">
       <?php foreach ($etapas as $i => $etapa) { ?>
         <li class="col">
-          <div class="p-2 border text-center <?= $i <= $etapa_atual ? 'bg-destaque text-white' : 'texto-cinza' ?>"
+          <div class="p-2 border text-center <?= $i == $etapa_atual ? 'bg-destaque text-white fw-bold' : ($i < $etapa_atual ? 'texto-destaque' : 'texto-cinza') ?>"
             <?= $i == $etapa_atual ? 'aria-current="step"' : '' ?>>
             <?= escapar($etapa) ?>
           </div>

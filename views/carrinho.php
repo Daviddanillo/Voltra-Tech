@@ -62,15 +62,15 @@
       <!-- Campos calculados pelo JavaScript; o servidor refaz a conta -->
       <div class="row g-0 align-items-center">
         <label for="resumo-subtotal" class="col-5">Subtotal</label>
-        <div class="col-7"><input type="text" readonly class="form-control-plaintext text-end" id="resumo-subtotal"></div>
+        <div class="col-7"><input type="text" readonly tabindex="-1" class="form-control-plaintext text-end" id="resumo-subtotal"></div>
         <label for="resumo-frete" class="col-5">Frete</label>
-        <div class="col-7"><input type="text" readonly class="form-control-plaintext text-end texto-economia" id="resumo-frete"></div>
+        <div class="col-7"><input type="text" readonly tabindex="-1" class="form-control-plaintext text-end texto-economia" id="resumo-frete"></div>
         <label for="resumo-desconto" class="col-5">Desconto</label>
-        <div class="col-7"><input type="text" readonly class="form-control-plaintext text-end texto-economia" id="resumo-desconto"></div>
+        <div class="col-7"><input type="text" readonly tabindex="-1" class="form-control-plaintext text-end texto-economia" id="resumo-desconto"></div>
       </div>
       <div class="row g-0 align-items-center border-top">
         <label for="resumo-total" class="col-5 fs-5 fw-bold">Total</label>
-        <div class="col-7"><input type="text" readonly class="form-control-plaintext text-end preco" id="resumo-total"></div>
+        <div class="col-7"><input type="text" readonly tabindex="-1" class="form-control-plaintext text-end preco" id="resumo-total"></div>
       </div>
 
       <p class="fw-semibold mt-3 mb-2">Como você quer pagar?</p>

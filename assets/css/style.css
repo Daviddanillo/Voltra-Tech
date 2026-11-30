@@ -22,6 +22,8 @@
   --bs-secondary-color: var(--cinza);
   --bs-link-color-rgb: 29, 78, 216;
   --bs-link-hover-color-rgb: 37, 99, 235;
+  --bs-link-color: var(--destaque-escuro); --bs-link-hover-color: var(--destaque); /* abas e links no azul da marca */
+  --bs-code-color: var(--destaque-escuro);
   --bs-border-radius: 0; --bs-border-radius-sm: 0; --bs-border-radius-lg: 0; --bs-border-radius-pill: 0;
 }
 
@@ -37,7 +39,7 @@ h1 small { font-family: var(--fonte-texto); } /* o complemento do título usa a 
 .texto-suave { color: var(--cinza-claro); } /* texto secundário sobre fundo escuro */
 /* Só as cores mudam no hover, e a transição diz quais */
 a, .btn, .departamento { transition: background-color 0.15s, color 0.15s, border-color 0.15s; }
-:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+:focus-visible, .btn:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; } /* o Bootstrap tirava o contorno dos botões */
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
 /* A marca visual da Voltra: canto cortado, como o de um chip, só nos dois blocos escuros da página inicial */
