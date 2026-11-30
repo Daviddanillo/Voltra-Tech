@@ -120,7 +120,7 @@
         <tr><td>RN10</td><td>Acesso administrativo <span class="badge selo-frete">atualizada</span></td><td>Apenas usuários do tipo administrador podem acessar o painel de cadastro, consulta, edição e exclusão de produtos e as telas de consulta e atualização de pedidos.</td></tr>
         <tr><td>RN11</td><td>Dados do cadastro</td><td>Nome, e-mail e senha são obrigatórios no cadastro. A senha deve ter no mínimo 8 caracteres e ser igual à confirmação.</td></tr>
         <tr><td>RN12</td><td>Uso de cupom</td><td>É permitido apenas um cupom por pedido, válido somente para pagamento no cartão. O cupom BEMVINDO5 concede 5% de desconto e só pode ser usado na primeira compra do cliente.</td></tr>
-        <tr><td>RN13</td><td>Ofertas do dia</td><td>O preço promocional das ofertas do dia vale até o fim do contador. Depois disso, o produto volta ao preço normal.</td></tr>
+        <tr><td>RN13</td><td>Ofertas do dia <span class="badge selo-frete">atualizada</span></td><td>As ofertas do dia são os produtos marcados como oferta no banco. O contador da página inicial mostra o tempo até a meia-noite, quando o dia de ofertas termina.</td></tr>
         <tr><td>RN14</td><td>Pedidos do próprio cliente <span class="badge selo-frete">nova</span></td><td>O cliente só pode ver os próprios pedidos.</td></tr>
         <tr><td>RN15</td><td>Status do pedido <span class="badge selo-frete">nova</span></td><td>Todo pedido nasce com o status "Recebido" e só o administrador pode mudar o status.</td></tr>
       </tbody>

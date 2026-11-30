@@ -58,7 +58,7 @@
   <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
     <div>
       <h2 class="titulo-secao">Ofertas do dia</h2>
-      <p class="small texto-suave mb-0">Os preços voltam ao normal à meia-noite</p>
+      <p class="small texto-suave mb-0">Produtos com desconto, escolhidos pela loja</p>
     </div>
     <div class="small">Termina em <span id="contador" class="contador">00:00:00</span></div>
   </div>
