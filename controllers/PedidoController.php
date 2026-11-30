@@ -80,6 +80,30 @@ class PedidoController extends Base {
         require 'views/pedido_confirmado.php';
     }
 
+    public function meusPedidos() {
+        exigir_login();
+        $pedidos = (new Pedido($this->pdo))->listarDoUsuario($_SESSION['usuario_id']);
+        $titulo = 'Meus pedidos';
+        require 'views/meus_pedidos.php';
+    }
+
+    public function detalhe($id) {
+        exigir_login();
+        $pedidoModel = new Pedido($this->pdo);
+        $pedido = $pedidoModel->buscar($id);
+
+        // o servidor confere o dono: trocar o número na URL não mostra pedido de outra pessoa
+        if (!$pedido || $pedido['usuario_id'] != $_SESSION['usuario_id']) {
+            header('Location: pedidos.php');
+            exit;
+        }
+
+        $itens = $pedidoModel->listarItens($id);
+        $etapas = $pedidoModel->status;
+        $titulo = 'Pedido nº ' . $pedido['id'];
+        require 'views/pedido_detalhe.php';
+    }
+
     private function voltarComErro($mensagem) {
         $_SESSION['erro_carrinho'] = $mensagem;
         header('Location: carrinho.php');
