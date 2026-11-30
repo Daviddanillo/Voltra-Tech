@@ -1,4 +1,4 @@
-<p>Wireframes gerados a partir das páginas prontas pelo script <code>tools/wireframes.js</code>: a mesma estrutura, sem cor, foto ou fonte.</p>
+<p>Wireframes gerados a partir das páginas prontas pelo script <code>tools/wireframes.js</code>: o esqueleto de cada página, como um wireframe de baixa fidelidade: textos viram barras, fotos viram caixas com X, sem cor.</p>
 
 <?php if (!$paginas) { ?>
   <!-- Sem o paginas.json ainda não há imagens: mostra como gerar -->

@@ -49,7 +49,7 @@ Os wireframes e prints da aba Wireframes ficam em `assets/img/wireframes/` e sã
 cd tools && npm install && npx playwright install chromium && node wireframes.js
 ```
 
-O script abre as 14 páginas em 1280 px, salva o print real (`<página>-real.jpg`), aplica `tools/wireframe.css` (cinza, uma fonte, fotos viram caixa com X), salva `<página>-wireframe.png` e grava `paginas.json`. No mesmo roteiro ele faz um teste de fumaça com 3 conferências: o total do carrinho bate com a conta, o pedido aparece em Meus pedidos e nasce com status Recebido. **Atenção:** cada execução faz uma compra de verdade como `cliente@voltra.test` (pedido novo e baixa de estoque); para zerar, reimporte `schema.sql` e `seed.sql`. O site não depende dessa ferramenta.
+O script abre as 14 páginas em 1280 px, salva o print real (`<página>-real.jpg`), aplica `tools/wireframe.css` (esqueleto sem texto: textos viram barras cinza, fotos viram caixa com X, sem cor), salva `<página>-wireframe.png` e grava `paginas.json`. No mesmo roteiro ele faz um teste de fumaça com 3 conferências: o total do carrinho bate com a conta, o pedido aparece em Meus pedidos e nasce com status Recebido. **Atenção:** cada execução faz uma compra de verdade como `cliente@voltra.test` (pedido novo e baixa de estoque); para zerar, reimporte `schema.sql` e `seed.sql`. O site não depende dessa ferramenta.
 
 ## Fotos dos produtos (SerpApi) – opcional
 As fotos foram buscadas no Google Imagens pela [SerpApi](https://serpapi.com), dando preferência às fotos de vitrine

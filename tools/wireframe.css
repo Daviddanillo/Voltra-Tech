@@ -1,53 +1,94 @@
-/* Injetado pelo tools/wireframes.js: transforma a página pronta em wireframe (cinza, sem foto, sem fonte da marca) */
+/* Injetado pelo tools/wireframes.js: transforma a página pronta em wireframe de esqueleto,
+   como os de baixa fidelidade feitos no Figma: sem texto, sem foto, sem cor, só blocos cinza */
 
-/* Uma fonte só, texto escuro, nada de cor, sombra, foto de fundo ou efeito */
+/* Zera cor, fundo, sombra e efeito de tudo */
 *, *::before, *::after {
-  font-family: Arial, Helvetica, sans-serif !important;
   background-color: transparent !important;
   background-image: none !important;
   box-shadow: none !important;
   text-shadow: none !important;
   clip-path: none !important;
-  mix-blend-mode: normal !important;
   filter: none !important;
   opacity: 1 !important;
   transition: none !important;
   animation: none !important;
-  text-decoration-color: #888 !important;
+  text-decoration: none !important;
 }
-html, body { background-color: #fff !important; }
-/* :not(#wf) dá peso de id, para vencer utilitários como .text-white e .text-secondary */
-*:not(#wf), *:not(#wf)::before, *:not(#wf)::after { color: #222 !important; }
+/* :not(#wf) dá peso de id, para vencer utilitários como .text-white */
+*:not(#wf), *:not(#wf)::before, *:not(#wf)::after, ::placeholder { color: transparent !important; }
+html, body { background-color: #f5f5f5 !important; }
 
-/* Blocos que eram escuros ou coloridos viram cinza claro com contorno */
-.faixa-topo, .barra-marca, .rodape, .hero-build, .faixa-ofertas, .peca-montagem, .posicao, .contador,
-.bg-destaque, .badge, .texto-desconto, .selo-frete, .spec, .alert, .toast, thead th, .progress, .barra-estoque {
-  background-color: #eee !important;
+/* Cada trecho de texto vira uma barra arredondada (o script embrulha o texto em .wf-texto) */
+.wf-texto {
+  background-color: #d9d9d9 !important;
+  border-radius: 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
-.hero-build, .faixa-ofertas, .peca-montagem, .alert, .badge, .texto-desconto, .selo-frete, .spec, .contador, .posicao {
-  border: 1px solid #888 !important;
+h1 .wf-texto, h2 .wf-texto, h3 .wf-texto, .titulo-secao .wf-texto, .preco .wf-texto, .logo .wf-texto {
+  background-color: #bdbdbd !important; /* títulos e preços um tom mais escuro */
 }
-.progress-bar, .barra-estoque div { background-color: #aaa !important; }
-.foto-produto, .card-produto, .painel { background-color: #fff !important; }
 
-/* Contorno em painéis, cards, botões, campos e tabelas */
-.painel, .card-produto, .caixa-preco, .departamento, .btn, .form-control, .form-select, .form-check-input,
-.dropdown-menu, .nav-tabs .nav-link.active, .table, .list-group-item, textarea, input[type="file"] {
-  border: 1px solid #888 !important;
-  border-radius: 0 !important;
+/* Faixas de cabeçalho, rodapé e blocos de destaque viram áreas cinza claro */
+.faixa-topo, .barra-marca, .rodape, .hero-build, .faixa-ofertas, thead th, .alert, .toast {
+  background-color: #ebebeb !important;
 }
-.btn { background-color: #f4f4f4 !important; }
-.form-control-plaintext { border-bottom: 1px dashed #888 !important; }
-.table > :not(caption) > * > * { border-bottom-color: #bbb !important; }
-.border, .border-top, .border-bottom, .border-start, .border-end, hr { border-color: #bbb !important; }
-.form-check-input:checked { background-color: #888 !important; }
+.menu, .bg-white { background-color: #fff !important; }
 
-/* Ícones viram quadradinhos do mesmo tamanho */
+/* Painéis e cards: caixa branca com borda fina e canto arredondado */
+.painel, .card-produto, .peca-montagem, .caixa-preco, .dropdown-menu, .list-group-item {
+  background-color: #fff !important;
+  border: 1px solid #e0e0e0 !important;
+  border-radius: 8px !important;
+}
+
+/* Botões: retângulo cheio; o texto dentro vira uma barra mais clara */
+.btn, .departamento, .nav-tabs .nav-link {
+  background-color: #c4c4c4 !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+}
+.btn .wf-texto, .departamento .wf-texto, .nav-link .wf-texto { background-color: #ededed !important; }
+.btn-outline-primary, .btn-outline-secondary, .btn-light, .nav-tabs .nav-link:not(.active) {
+  background-color: #fff !important;
+  border: 1px solid #c4c4c4 !important;
+}
+
+/* Selos e etiquetas: pílula cinza */
+.badge, .texto-desconto, .selo-frete, .spec, .contador, .posicao {
+  background-color: #e0e0e0 !important;
+  border-radius: 999px !important;
+}
+.badge .wf-texto, .texto-desconto .wf-texto, .selo-frete .wf-texto, .spec .wf-texto, .contador .wf-texto {
+  background-color: #c4c4c4 !important;
+}
+
+/* Campos de formulário: caixa branca vazia */
+.form-control, .form-select, textarea, input[type="file"] {
+  background-color: #fff !important;
+  border: 1px solid #d0d0d0 !important;
+  border-radius: 6px !important;
+}
+.form-control-plaintext { background-color: #ececec !important; border-radius: 4px; }
+.form-check-input { background-color: #fff !important; border: 1px solid #bdbdbd !important; }
+.form-select { background-image: none !important; }
+
+/* Tabelas e divisórias em cinza bem claro */
+.table, .table > :not(caption) > * > * { border-color: #e6e6e6 !important; }
+.border, .border-top, .border-bottom, .border-start, .border-end, hr { border-color: #e0e0e0 !important; }
+.progress, .barra-estoque { background-color: #e6e6e6 !important; border-radius: 999px !important; }
+.progress-bar, .barra-estoque div { background-color: #bdbdbd !important; }
+
+/* Ícones viram círculos */
 .bi::before {
   content: "" !important;
   display: inline-block;
   width: 0.9em;
   height: 0.9em;
-  border: 1px solid #555;
+  border-radius: 50%;
+  background-color: #c4c4c4 !important;
   vertical-align: -0.1em;
 }
+
+/* Bordas que vinham coloridas (aviso verde, linha do rodapé) ficam cinza */
+.alert, .rodape, .rodape * { border-color: #d6d6d6 !important; }

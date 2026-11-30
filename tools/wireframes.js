@@ -15,7 +15,7 @@ function dinheiro(valor) {
   return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 }
 
-// Abre a página, salva o print real, injeta o CSS de wireframe, troca as fotos por caixa com X e salva de novo
+// Abre a página, salva o print real, injeta o CSS de wireframe, troca textos por barras e fotos por caixa com X e salva de novo
 async function fotografar(page, slug, titulo, url, preparar) {
   await page.goto(BASE + url, { waitUntil: 'networkidle' });
   if (preparar) {
@@ -25,14 +25,30 @@ async function fotografar(page, slug, titulo, url, preparar) {
 
   await page.addStyleTag({ path: CSS });
   await page.evaluate(function () {
+    // Cada trecho de texto ganha um <span class="wf-texto">, que o CSS pinta como barra cinza
+    const andador = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const textos = [];
+    while (andador.nextNode()) {
+      const no = andador.currentNode;
+      if (no.textContent.trim() && !no.parentElement.closest('script, style, option, select, title')) {
+        textos.push(no);
+      }
+    }
+    textos.forEach(function (no) {
+      const barra = document.createElement('span');
+      barra.className = 'wf-texto';
+      no.replaceWith(barra);
+      barra.appendChild(no);
+    });
+
     document.querySelectorAll('img').forEach(function (img) {
       const caixa = img.getBoundingClientRect();
       if (caixa.width == 0) {
         return;
       }
       const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none" width="' + caixa.width + '" height="' + caixa.height + '" style="display:inline-block;vertical-align:middle;flex-shrink:0">'
-        + '<rect x="0.5" y="0.5" width="99" height="99" fill="#fff" stroke="#888" vector-effect="non-scaling-stroke"/>'
-        + '<path d="M0 0L100 100M100 0L0 100" stroke="#aaa" vector-effect="non-scaling-stroke"/></svg>';
+        + '<rect x="0.5" y="0.5" width="99" height="99" fill="#e6e6e6" stroke="#d0d0d0" vector-effect="non-scaling-stroke"/>'
+        + '<path d="M0 0L100 100M100 0L0 100" stroke="#cfcfcf" vector-effect="non-scaling-stroke"/></svg>';
       img.outerHTML = svg;
     });
   });
